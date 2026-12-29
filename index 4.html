@@ -1,0 +1,3374 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>המשכורת הראשונה</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="קורס אינטראקטיבי בעברית על המשכורת הראשונה: תלוש, זכויות, תקציב וחיסכון.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Heebo:wght@600;800&display=swap">
+  <style>
+/* ===== 1. צבעים ===== שינוי כאן משפיע על כל הקורס */
+:root {
+  --bg: #090b1f;         /* כחול לילה, רקע הדף */
+  --card: #171a45;       /* כרטיסים */
+  --ink: #fff;           /* טקסט ראשי */
+  --soft: #b9bde0;       /* טקסט משני */
+  --line: #343974;       /* מסגרות */
+  --amber: #f3a53c;      /* הצבע הפעיל: כפתורים והדגשות */
+  --on-amber: #1d1004;   /* טקסט על ענבר */
+  --warm: #2c1e2b;       /* רקע הדגשה */
+  --good: #55c795;
+  --bad: #ff8f7d;
+  /* צבעי הגרפים */
+  --c1: #f3a53c;
+  --c2: #8f9bff;
+  --c3: #5cc8c4;
+  --c4: #f0dcc0;
+  --head: Heebo, Assistant, sans-serif;
+  color-scheme: dark;
+}
+
+/* ===== 2. בסיס ===== */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(70% 45% at 100% 40%, rgba(196, 98, 38, .26), transparent),
+    radial-gradient(60% 40% at 0 75%, rgba(196, 98, 38, .16), transparent),
+    radial-gradient(90% 50% at 40% 0, #191c52, transparent),
+    var(--bg);
+  color: var(--ink);
+  font: 18px/1.55 Assistant, system-ui, sans-serif;
+}
+h1, h2 {
+  margin: 0 0 10px;
+  font-family: var(--head);
+  font-weight: 800;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h1 { font-size: 2.9rem; }
+h2 {
+  margin-bottom: 14px;
+  font-size: 2.1rem;
+}
+p { margin: 0 0 14px; color: var(--soft); }
+button { font: inherit; color: inherit; cursor: pointer; }
+input[type=range] { width: 100%; accent-color: var(--amber); }
+
+/* ===== 3. מבנה הדף: פס התקדמות, מסכים, כפתורים ===== */
+.bar { width: 100%; max-width: 560px; margin: 0 auto; padding: 16px 16px 12px; }
+.bar[hidden] { display: none; }
+.where { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: .9rem; color: var(--soft); }
+#home { padding: 8px 14px; font-weight: 600; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 12px; }
+.bar i { display: block; height: 6px; border-radius: 9px; background: var(--line); }
+.bar u { display: block; height: 100%; border-radius: 9px; background: var(--amber); transition: width .3s; }
+
+.deck {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.slide { flex: 0 0 100%; min-width: 0; padding: 12px 16px; overflow-y: auto; scroll-snap-align: start; }
+.in { max-width: 528px; margin: auto; }
+.ch { margin: 8px 0 2px; font-size: .85rem; font-weight: 600; color: var(--amber); }
+.ico {
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 10px;
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.voice { display: flex; gap: 10px; align-items: center; width: 100%; max-width: 560px; margin: 0 auto; padding: 6px 16px 0; }
+#play {
+  flex: none;
+  padding: 10px 18px;
+  font-weight: 600;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+#cap { flex: 1; min-height: 2.8em; max-height: 4.4em; overflow-y: auto; font-size: .9rem; color: var(--soft); }
+
+.nav { display: flex; gap: 10px; width: 100%; max-width: 560px; margin: 0 auto; padding: 10px 16px 16px; }
+.nav button { flex: 1; padding: 13px; font-weight: 600; background: none; border: 1px solid var(--line); border-radius: 16px; }
+.nav #next { flex: 2; background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
+button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--c2); outline-offset: 2px; }
+.nav button:disabled { opacity: .35; }
+
+/* ===== 4. כרטיס: המראה המשותף לכל הרכיבים הלחיצים והרשימות ===== */
+.list li, .row, .chk, .ans, .more, .day, #item {
+  margin: 0 0 10px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.row, .ans, .day { width: 100%; text-align: start; }
+
+.list { display: grid; gap: 0; padding: 0; list-style: none; }
+
+/* רשימת הפרקים, ורשימת המסכים בדף הכניסה */
+.day { display: flex; align-items: center; gap: 14px; color: var(--soft); }
+.day strong { display: block; font-family: var(--head); font-size: 1.15rem; color: var(--ink); }
+.day small { display: block; margin-top: 4px; color: var(--amber); }
+.day.done b { background: var(--good); }
+.day.done small { color: var(--good); }
+.jump { display: block; width: 100%; padding: 11px 0; text-align: start; color: var(--soft); background: none; border: 0; border-top: 1px solid var(--line); }
+.jump:first-of-type { margin-top: 10px; }
+.day b {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  font-family: var(--head);
+  font-size: 1.05rem;
+  color: var(--on-amber);
+  background: var(--amber);
+  border-radius: 50%;
+}
+
+/* שורה שנפתחת בלחיצה */
+.row { display: block; font-weight: 600; }
+.row span { display: none; margin-top: 4px; font-weight: 400; color: var(--soft); }
+.row[aria-expanded=true] { border-color: var(--amber); }
+.row[aria-expanded=true] span { display: block; }
+.more[open] { border-color: var(--amber); }
+.more summary { font-weight: 600; cursor: pointer; }
+.more p { margin: 8px 0 0; }
+
+/* תשובות בשאלה */
+.ans { display: block; }
+.ans.good { border-color: var(--good); background: #12352f; }
+.ans.bad { border-color: var(--bad); background: #3b1d2c; }
+
+/* רשימת משימות */
+.chk { display: flex; gap: 12px; align-items: center; }
+.chk input { flex: none; width: 22px; height: 22px; accent-color: var(--amber); }
+
+/* משחק מיון */
+.game { text-align: center; }
+.game .ico { margin-inline: auto; }
+#item { padding: 36px 14px; font: 800 1.8rem var(--head); }
+.two { display: flex; gap: 10px; }
+.two button { flex: 1; padding: 16px; font-weight: 600; background: var(--card); border: 1px solid var(--amber); border-radius: 16px; }
+
+/* ===== 5. הדגשות וטבלאות ===== */
+blockquote, .tip {
+  padding: 12px 14px;
+  background: var(--warm);
+  border: 1px solid #6b4630;
+  border-radius: 18px;
+}
+.tip { color: var(--ink); }
+blockquote { margin: 0 0 16px; font: 600 1.3rem/1.4 var(--head); }
+
+.ex, .sum {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.ex { margin-bottom: 14px; padding: 6px 16px; overflow: hidden; }
+.ex div { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.ex > div:last-of-type { margin: 0 -16px -6px; padding: 13px 16px; font-weight: 600; background: var(--warm); border: 0; }
+.ex b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ex > div:last-of-type b { color: var(--amber); }
+
+/* טבלת המדרגות: יש פס גרף אחרי כל שורה, ולכן אין שורת סיכום */
+.ex > div:last-of-type:not(:last-child) { margin: 0; padding: 7px 0; font-weight: 400; background: none; }
+.ex > div:last-of-type:not(:last-child) b { color: var(--ink); }
+
+/* טבלה בלי שורת סיכום */
+.ex.plain > div:last-of-type { margin: 0; padding: 7px 0; font-weight: 400; background: none; }
+.ex.plain > div:last-of-type b { color: var(--ink); }
+
+/* ===== 6. מחשבונים וגרפים ===== */
+.sum { margin-bottom: 12px; padding: 16px; }
+.sum output { display: block; font: 800 2.8rem/1.2 var(--head); color: var(--amber); font-variant-numeric: tabular-nums; }
+select { padding: 8px 10px; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+
+.split { display: flex; height: 18px; margin-bottom: 10px; border-radius: 9px; overflow: hidden; }
+
+.k { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.k em { font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; }
+.k i { display: inline-block; width: 12px; height: 12px; margin-inline-end: 8px; border-radius: 3px; }
+.after-k { margin-top: 12px; }
+
+.donut { display: flex; align-items: center; gap: 16px; margin: 0 0 14px; }
+.donut i {
+  flex: none;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  -webkit-mask: radial-gradient(circle, #0000 56%, #000 57%);
+  mask: radial-gradient(circle, #0000 56%, #000 57%);
+}
+.donut span { display: block; font-size: .95rem; }
+.donut span::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-inline-end: 8px;
+  background: var(--d);
+  border-radius: 3px;
+}
+.meter { height: 10px; margin: -4px 0 10px; background: var(--bg); border-radius: 9px; overflow: hidden; }
+.meter u { display: block; height: 100%; background: var(--amber); }
+
+.sum label { display: block; margin-top: 10px; }
+
+.field { display: block; margin-bottom: 12px; font-weight: 600; }
+.field input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 13px 14px;
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid #5d63a8;
+  border-radius: 14px;
+}
+.field input::placeholder { color: #9195c0; opacity: 1; }
+small.ch { display: block; }
+.pitch { margin-top: 6px; }
+
+/* סימולציית השיחה */
+.say {
+  width: fit-content;
+  max-width: 86%;
+  margin: 0 0 10px;
+  padding: 11px 15px;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  border-start-start-radius: 5px;
+  outline: none;
+}
+.say small { display: block; font-weight: 600; color: var(--c2); }
+.say.me { margin-inline-start: auto; background: var(--warm); border-color: #6b4630; border-radius: 20px; border-start-end-radius: 5px; }
+.say.me small { color: var(--amber); }
+.say.scene { max-width: none; padding: 0; font: 600 1.2rem/1.4 var(--head); background: none; border: 0; }
+.talk .ans { border-color: #5d63a8; }
+.talk .two { margin: 14px 0; }
+.talk .two button { padding: 11px; font-weight: 400; border-color: var(--line); background: none; }
+.ending { margin: 16px 0; padding: 18px; color: var(--on-amber); background: var(--amber); border-radius: 20px; }
+.ending small { font-weight: 600; }
+.ending h3 { margin: 0 0 6px; font: 800 1.8rem/1.15 var(--head); }
+.ending p { margin: 0; color: inherit; }
+.review { margin: 0; padding: 0; list-style: none; }
+.review li { padding: 12px 0; border-top: 1px solid var(--line); }
+.review b { display: block; font-size: .9rem; color: var(--c2); }
+.review .strong b { color: var(--good); }
+.review span { display: block; margin-top: 2px; color: var(--soft); }
+
+/* החודש של נועה */
+.month-plan, .month-now { outline: none; }
+.month-left.over output, .month-left.over span { color: var(--bad); }
+.main-button { width: 100%; padding: 14px; font-weight: 600; color: var(--on-amber); background: var(--amber); border: 0; border-radius: 16px; }
+.main-button:disabled { opacity: .35; }
+.pockets {                 /* נשארות למעלה בזמן גלילה */
+  position: sticky;
+  top: -12px;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.pockets div { padding: 9px 4px; text-align: center; background: var(--card); }
+.pockets span { display: block; font-size: .8rem; color: var(--soft); }
+.pockets b { font: 800 1.15rem var(--head); font-variant-numeric: tabular-nums; }
+.pockets .empty b { color: var(--bad); }
+.pay { display: flex; justify-content: space-between; gap: 12px; border-color: #5d63a8; }
+.pay b { flex: none; color: var(--amber); }
+.month-play .two { margin: 14px 0; }
+.month-play .two button { padding: 11px; font-weight: 400; background: none; border-color: var(--line); }
+
+/* דמי ניהול לאורך השנים. צבעי הקווים נבדקו להבחנה גם בעיוורון צבעים */
+.growth-result { --mine: #d18420; --theirs: #7d8af0; outline: none; }
+h3 { margin: 18px 0 10px; font: 800 1.35rem/1.2 var(--head); }
+.plot svg { display: block; width: 100%; }
+.plot text { font: 12px Assistant, sans-serif; fill: var(--soft); }
+.plot .axis { fill: none; stroke: #454a86; stroke-width: 1; }
+.plot .line { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.plot .line.mine { stroke: var(--mine); }
+.plot .line.theirs { stroke: var(--theirs); }
+.plot circle { stroke: var(--card); stroke-width: 2; }
+.plot circle.mine { fill: var(--mine); }
+.plot circle.theirs { fill: var(--theirs); }
+.k i.mine, .k i.theirs { width: 18px; height: 3px; vertical-align: middle; }
+.k i.mine { background: var(--mine); }
+.k i.theirs { background: var(--theirs); }
+:is(.growth-table, .offer-table) table { width: 100%; margin-top: 8px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+:is(.growth-table, .offer-table) :is(th, td) { padding: 6px 0; text-align: start; border-bottom: 1px solid var(--line); }
+
+/* ערימת הדואר */
+.pile { position: relative; margin: 18px 0 16px; }
+.pile::before, .pile::after {     /* המכתבים שמתחת */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #cdbda3;
+  border-radius: 12px;
+  transform: rotate(-2.5deg);
+}
+.pile::after { background: #ddcfb6; transform: rotate(1.8deg); }
+.pile[data-left="1"]::before, .pile[data-left="1"]::after, .pile[data-left="2"]::before { display: none; }
+.letter { position: relative; z-index: 1; min-height: 168px; padding: 18px; color: #1c1a2b; background: linear-gradient(150deg, #fffaf0, #efe3cf); border-radius: 12px; outline: none; }
+.letter small { display: block; color: #6a5f55; }
+.letter strong { display: block; margin: 4px 0 8px; font: 800 1.4rem/1.15 var(--head); }
+.letter p { margin: 0; font-size: 1.1rem; color: inherit; }
+.three { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.three button { padding: 15px 4px; font-weight: 600; background: var(--card); border: 1px solid var(--amber); border-radius: 16px; }
+.mail-play .two { margin: 14px 0; }
+
+/* מנויים ושגרה */
+.sub span { flex: 1; }
+.sub small { display: block; color: var(--soft); }
+.sub b { flex: none; font-variant-numeric: tabular-nums; }
+.sub:has(input:not(:checked)) span, .sub:has(input:not(:checked)) b { opacity: .6; }
+.when { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field select { display: block; width: 100%; margin-top: 4px; padding: 13px 14px; font-weight: 400; border-color: #5d63a8; border-radius: 14px; }
+.when input, .when select { min-height: 56px; }
+.routine-text { margin: 6px 0 0; color: var(--ink); }
+.routine-hint:empty { display: none; }
+.routine-hint { margin: 8px 0 0; }
+
+/* יום 7: השוואת הצעות והדף האישי */
+.offer-table { padding: 4px 16px 10px; }
+.offer-table tr:last-child td { font-weight: 600; border: 0; }
+.offer-line { margin: 0; }
+.offer-hint:empty { display: none; }
+.recap section { padding: 14px 0; border-top: 1px solid var(--line); }
+.recap h3 { margin: 0 0 4px; }
+.recap p { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.recap ul { margin: 4px 0 0; padding-inline-start: 20px; color: var(--soft); }
+.recap .missing h3 { color: var(--soft); }
+.recap section button { padding: 8px 0; color: var(--amber); background: none; border: 0; text-decoration: underline; }
+
+/* ===== 7. הטלפון התלת-ממדי במסך הפתיחה ===== */
+.stage { position: relative; display: grid; justify-items: center; height: 372px; margin: 4px -16px 18px; overflow-x: clip; perspective: 900px; }
+@media (max-height: 720px) { .stage { zoom: .8; } }
+.stage::before {           /* הילת האור מאחורי הטלפון */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(48% 50% at 50% 48%, rgba(226, 117, 45, .55), transparent);
+}
+.podium {                  /* הבמה העגולה */
+  position: absolute;
+  bottom: 18px;
+  width: 290px;
+  height: 58px;
+  background: radial-gradient(circle at 50% 35%, #c06a2c, #4a2526 65%, #2a1a35);
+  border: 2px solid #ffc890;
+  border-radius: 50%;
+  box-shadow: 0 16px 0 -1px #1d1b4a, 0 22px 36px rgba(226, 117, 45, .5);
+}
+.podium::before, .podium::after {   /* הטבעות סביב הבמה */
+  content: "";
+  position: absolute;
+  inset: -10px -36px -24px;
+  border: 1px solid #4a4f9a;
+  border-radius: 50%;
+}
+.podium::after { inset: -16px -76px -34px; opacity: .5; }
+
+.phone {
+  position: relative;
+  width: 196px;
+  height: 326px;
+  padding: 8px;
+  background: linear-gradient(120deg, #55636c, #12191d 35%, #1b262b 70%, #5b6b75);
+  border-radius: 34px;
+  transform-style: preserve-3d;
+  transform: rotateX(3deg) rotateY(-20deg);
+  animation: sway 7s ease-in-out infinite alternate;
+}
+.phone::before {           /* הדופן האחורית, נותנת עובי */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0f1a1f;
+  border: 2px solid #36464e;
+  border-radius: 34px;
+  transform: translateZ(-18px);
+}
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 22px 14px 12px;
+  background: linear-gradient(160deg, #34302f, #08080c 45%, #1c0f0a);
+  border-radius: 27px;
+}
+.screen small { font: 800 1.15rem var(--head); }
+.screen-rows { margin-top: 12px; font-size: .78rem; color: #d8d3cf; }
+.screen-rows div { display: flex; justify-content: space-between; gap: 6px; padding: 7px 0; border-bottom: 1px solid #3b3532; }
+.screen-rows b { white-space: nowrap; color: #fff; }
+.screen-net { margin-top: auto; padding: 8px 12px 10px; color: var(--on-amber); background: var(--amber); border-radius: 16px; }
+.screen-net span { display: block; font-size: .78rem; font-weight: 600; }
+.screen-net b { font: 800 1.75rem/1.1 var(--head); }
+/* מסמך על אותה במה, לפתיחת יום */
+.paper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 226px;
+  height: 308px;
+  padding: 22px 18px 16px;
+  color: #1c1a2b;
+  background: linear-gradient(150deg, #fffaf0, #eadcc6);
+  border-radius: 6px;
+  box-shadow: inset 5px 0 0 #cdb794;
+  transform: rotateX(3deg) rotateY(-20deg);
+  animation: sway 7s ease-in-out infinite alternate;
+}
+.paper strong { font: 800 1.35rem/1.15 var(--head); }
+.paper .screen-rows { font-size: .88rem; color: #57506a; }
+.paper .screen-rows div { border-color: #d3c3a9; }
+.paper .screen-rows b { color: #1c1a2b; }
+.stamp { margin-top: auto; padding: 8px 10px; font-size: .88rem; font-weight: 600; text-align: center; color: var(--on-amber); background: var(--amber); border-radius: 10px; }
+/* שלושה כרטיסים מרחפים, לפתיחת יום התקציב */
+.cards {
+  position: relative;
+  width: 236px;
+  height: 290px;
+  transform-style: preserve-3d;
+  transform: rotateX(3deg) rotateY(-20deg);
+  animation: sway 7s ease-in-out infinite alternate;
+}
+.card {
+  position: absolute;
+  inset-inline: 0;
+  display: flex;
+  flex-direction: column;
+  height: 146px;
+  padding: 14px 18px;
+  color: #14122b;
+  border-radius: 18px;
+  box-shadow: 0 14px 26px rgba(5, 6, 20, .5), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+.card:nth-child(1) { top: 0; background: linear-gradient(130deg, #86e0dc, #3a9f9b); transform: translateZ(-44px); }
+.card:nth-child(2) { top: 66px; background: linear-gradient(130deg, #b9c0ff, #6d79e6); }
+.card:nth-child(3) { top: 132px; background: linear-gradient(130deg, #ffc777, #e88a24); transform: translateZ(44px); }
+.card span { font-weight: 600; }
+.card b { font: 800 1.45rem/1.2 var(--head); }
+/* בכרטיסים האחוריים רואים רק את הפס העליון, ולכן הכול בשורה אחת */
+.card:not(:last-child) { flex-direction: row; justify-content: space-between; }
+.card:not(:last-child) b { font-size: 1.25rem; }
+.card:nth-child(3) b { margin-top: auto; font-size: 2.1rem; }
+/* עמודות על הבמה, לפתיחת יום החיסכון. i היא העמודה, ושני הצדדים שלה נותנים עומק */
+.columns {
+  position: absolute;
+  bottom: 40px;
+  display: flex;
+  align-items: flex-end;
+  gap: 26px;
+  transform-style: preserve-3d;
+  transform: rotateX(-6deg) rotateY(-20deg);
+  animation: sway-columns 7s ease-in-out infinite alternate;
+}
+.column { display: flex; flex-direction: column; align-items: center; width: 62px; text-align: center; transform-style: preserve-3d; }
+.column b { margin-bottom: 26px; font: 800 1rem/1.1 var(--head); }
+.column i { --face: #f3a53c; position: relative; display: block; width: 46px; background: linear-gradient(var(--face), color-mix(in srgb, var(--face) 62%, #000)); transform: translateZ(23px); transform-style: preserve-3d; }
+.column i::before, .column i::after { content: ""; position: absolute; background: color-mix(in srgb, var(--face) 48%, #000); }
+.column i::before { inset: 0; transform: translateZ(-23px) rotateY(90deg) translateZ(23px); }
+.column i::after { inset: 0 0 auto; height: 46px; background: color-mix(in srgb, var(--face) 65%, #fff); transform-origin: top; transform: rotateX(-90deg); }
+.column:nth-child(1) i { --face: #5cc8c4; }
+.column:nth-child(2) i { --face: #8f9bff; }
+.column span { margin-top: 6px; font-size: .92rem; font-weight: 600; white-space: nowrap; transform: translateZ(24px); }
+@keyframes sway-columns { to { transform: rotateX(-6deg) rotateY(-34deg); } }
+@keyframes sway { to { transform: rotateX(2deg) rotateY(14deg); } }
+
+/* ===== 8. נגישות: מי שביקש פחות תנועה במכשיר ===== */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ===== 9. הדפסה: רק הדף האישי, על רקע לבן ===== */
+@media print {
+  :root { --ink: #111; --soft: #444; --line: #bbb; color-scheme: light; }
+  html, body { height: auto; }
+  body { display: block; background: #fff; }
+  .bar, .voice, .nav, .print, .recap .missing, .slide:not([data-type=recap]) { display: none; }
+  .deck, .slide { display: block; overflow: visible; }
+  .recap section { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <!-- מוצג רק בתוך פרק: חזרה לרשימת הפרקים, המקום בפרק, ופס התקדמות -->
+  <div class="bar" id="bar">
+    <div class="where"><button id="home">לכל הפרקים</button><span id="place"></span></div>
+    <i><u id="prog"></u></i>
+  </div>
+
+  <main class="deck" id="deck">
+    <!-- מסך הפתיחה. שאר המסכים נבנים מהקבצים שבתיקייה content -->
+    <section class="slide" data-key="cover"><div class="in">
+      <h1>המשכורת הראשונה</h1>
+      <p>להתחיל את החיים הבוגרים בלי בלאגן.</p>
+      <p><small>גרסת בדיקה. התוכן כללי ועוד לא אושר סופית על ידי איש מקצוע.</small></p>
+
+      <!-- הטלפון התלת-ממדי. המספרים מתמלאים ב-render.js -->
+      <div class="stage" aria-hidden="true">
+        <div class="podium"></div>
+        <div class="phone"><div class="screen">
+          <small>התלוש של נועה</small>
+          <div class="screen-rows" id="cover-rows"></div>
+          <div class="screen-net"><span>נכנס לבנק</span><b id="cover-net"></b></div>
+        </div></div>
+      </div>
+
+      <p>בסוף הקורס יהיו לכם:</p>
+      <ul class="list">
+        <li>ביטחון לקרוא תלוש שכר</li>
+        <li>תקציב חודשי שאפשר לעמוד בו</li>
+        <li>שגרה שבועית של 10 דקות</li>
+      </ul>
+    </div></section>
+  </main>
+
+  <div class="voice"><button id="play">▶ קריינות</button><div id="cap" aria-live="polite"></div></div>
+  <nav class="nav"><button id="prev">הקודם</button><button id="next">הבא</button></nav>
+
+  <!-- הסדר חשוב: כל קובץ משתמש במה שהוגדר בקבצים שמעליו -->
+  <script>
+// כל המספרים שמשתנים משנה לשנה נמצאים כאן, ורק כאן.
+// שימו לב: נתוני 2026. יש לאמת מול המקורות הרשמיים לפני מכירה.
+const RATES = {
+  year: 2026,
+
+  // מדרגות מס הכנסה חודשיות: עד איזה סכום, ובאיזה שיעור
+  taxBrackets: [
+    { upTo: 7010, rate: 0.10 },
+    { upTo: 10060, rate: 0.14 },
+    { upTo: 19000, rate: 0.20 },
+    { upTo: 25100, rate: 0.31 },
+    { upTo: 46690, rate: 0.35 },
+    { upTo: Infinity, rate: 0.47 },
+  ],
+
+  // נקודות זיכוי
+  creditPointValue: 242,
+  basePoints: { woman: 2.75, man: 2.25 },
+
+  // ביטוח לאומי ובריאות, חלק העובד
+  insurance: { lowUpTo: 7703, lowRate: 0.0427, highUpTo: 51910, highRate: 0.1217 },
+
+  // פנסיה: שיעורי הפרשה, וזיכוי המס עליה
+  pension: { employee: 0.06, employer: 0.065, severance: 0.06 },
+  pensionCredit: { rate: 0.35, maxShare: 0.07, maxSalary: 9700 },
+
+  // דמי ניהול בקרן פנסיה מקיפה: התקרה בחוק, והתקרה בקרנות הנבחרות (למצטרפים עד 10/2028)
+  pensionFees: {
+    max: { deposit: 0.06, balance: 0.005 },
+    selected: { deposit: 0.01, balance: 0.0022 },
+  },
+
+  // קרן השתלמות לשכירים
+  studyFund: { employee: 0.025, employer: 0.075, salaryCap: 15712, years: 6 },
+
+  // שעות עבודה במשרה מלאה במגזר הפרטי, ותעריפי שעות נוספות ביום רגיל
+  workHours: { weekly: 42, monthly: 182 },
+  overtime: { first: 1.25, next: 1.5 },
+
+  minimumWage: { monthly: 6443.85, since: 'מאפריל 2026' },
+  travelDailyMax: 22.60,
+  recoveryPerDay: 451.5,
+};
+
+// נועה, הדמות שמלווה את יום 1
+const NOA = { gross: 9000, points: RATES.basePoints.woman };
+</script>
+  <script>
+// חישובים בלבד. הקובץ הזה לא נוגע במסך, ולכן קל לבדוק אותו.
+
+// 9000 -> "9,000"
+function num(n) { return Math.round(n).toLocaleString('he-IL'); }
+// 9000 -> "9,000 ₪"
+function money(n) { return num(n) + ' ₪'; }
+// 540 -> "540- ₪" (סכום שיורד מהשכר)
+function minus(n) { return num(n) + '- ₪'; }
+// 0.0427 -> "4.27%"
+function percent(r) { return +(r * 100).toFixed(2) + '%'; }
+
+function calculatePension(gross) {
+  const p = RATES.pension;
+  return {
+    employee: gross * p.employee,
+    employer: gross * p.employer,
+    severance: gross * p.severance,
+    total: gross * (p.employee + p.employer + p.severance),
+  };
+}
+
+// כל שיעור מס חל רק על החלק של השכר שנמצא במדרגה שלו
+function taxByBrackets(gross) {
+  let tax = 0;
+  let from = 0;
+  for (const { upTo, rate } of RATES.taxBrackets) {
+    const partInBracket = Math.max(0, Math.min(gross, upTo) - from);
+    tax += partInBracket * rate;
+    from = upTo;
+  }
+  return tax;
+}
+
+function calculateInsurance(gross) {
+  const { lowUpTo, lowRate, highUpTo, highRate } = RATES.insurance;
+  const low = Math.min(gross, lowUpTo);
+  const high = Math.max(0, Math.min(gross, highUpTo) - lowUpTo);
+  return low * lowRate + high * highRate;
+}
+
+// מברוטו לנטו. מניח מעסיק אחד, בלי ניכויים נוספים.
+// insured: החלק מהשכר שמפרישים ממנו לפנסיה. אם לא צוין, כל השכר.
+function calculateNet(gross, points, insured = gross) {
+  const credit = RATES.pensionCredit;
+  const pension = calculatePension(insured).employee;
+  const taxBefore = taxByBrackets(gross);
+  const pointsCredit = points * RATES.creditPointValue;
+  const pensionCredit = credit.rate * Math.min(pension, credit.maxShare * credit.maxSalary);
+  const tax = Math.max(0, taxBefore - pointsCredit - pensionCredit);
+  const insurance = calculateInsurance(gross);
+  return { gross, pension, taxBefore, pointsCredit, pensionCredit, tax, insurance, net: gross - pension - tax - insurance };
+}
+
+// first: שעות בתעריף 125%. next: שעות בתעריף 150%
+function calculateOvertime(gross, first, next) {
+  const hourly = gross / RATES.workHours.monthly;
+  const firstPay = hourly * RATES.overtime.first * first;
+  const nextPay = hourly * RATES.overtime.next * next;
+  return { hourly, firstPay, nextPay, total: firstPay + nextPay };
+}
+
+// צבירה לאורך שנים. מחזיר מערך: הסכום בתחילת הדרך, אחרי שנה, אחרי שנתיים וכן הלאה.
+// depositFee: דמי ניהול מכל הפקדה.  balanceFee: דמי ניהול שנתיים מהצבירה.
+function projectSavings({ monthly, years, annual, depositFee = 0, balanceFee = 0 }) {
+  const growth = (1 + annual) ** (1 / 12);
+  const totals = [0];
+  let total = 0;
+  for (let month = 1; month <= years * 12; month++) {
+    total = (total + monthly * (1 - depositFee)) * growth * (1 - balanceFee / 12);
+    if (month % 12 === 0) totals.push(total);
+  }
+  return totals;
+}
+
+function calculateBudget(net) {
+  return { needs: net * 0.5, wants: net * 0.3, savings: net * 0.2 };
+}
+</script>
+
+  <script>const COURSE = [];  // כל קובץ day מוסיף לכאן את הפרק שלו</script>
+  <script>
+// יום 1. סכומים שתלויים בחוק מגיעים מ-rates.js, וחשבון השכר של נועה מחושב לבד.
+const noa = calculateNet(NOA.gross, NOA.points);
+const noaPension = calculatePension(NOA.gross);
+
+COURSE.push({
+  mapTitle: 'התלוש הראשון',
+  chapter: 'פרק 1: התלוש הראשון',
+  goals: ['לקרוא תלוש שכר ולהבין כל שורה', 'למה הנטו קטן מהברוטו', 'מה לבדוק בכל חודש, ואיך פונים כשיש טעות'],
+  next: 'מה המעסיק חייב לתת לכם, ואיך מבקשים העלאה.',
+  slides: [
+    {
+      type: 'opener', icon: 'doc',
+      title: 'מה כתוב בתלוש, ולאן הלך הכסף',
+      say: 'פרק ראשון. לומדים לקרוא את התלוש, ולהבין לאן הלך חלק מהמשכורת.',
+      intro: 'הבטיחו לנועה סכום אחד, ולבנק נכנס סכום קטן יותר. בפרק הזה תבינו למה, ותדעו לבדוק את התלוש שלכם.',
+      autoNext: true,
+      paper: {
+        title: 'המשכורת הראשונה של נועה',
+        rows: [
+          ['השכר שסוכם', money(noa.gross)],
+          ['נכנס לבנק', money(noa.net)],
+          ['ההפרש', money(noa.gross - noa.net)],
+        ],
+        stamp: 'לאן הלך ההפרש?',
+      },
+    },
+    {
+      type: 'quiz', icon: 'doc',
+      title: 'נועה קיבלה משכורת ראשונה',
+      say: 'הכירו את נועה. היא קיבלה משכורת ראשונה, וקצת הופתעה.',
+      quote: `"חיכיתי ל-${num(NOA.gross)}. איפה השאר?"`,
+      intro: `הבטיחו לה ${money(NOA.gross)}, ובבנק הופיע פחות. מה הכי סביר שקרה?`,
+      answers: ['המעסיק טעה', 'ירדו ניכויים מהברוטו', 'הבנק לקח עמלה'],
+      correct: 1,
+      why: `${num(NOA.gross)} הוא הברוטו. עכשיו נפרק אותו.`,
+    },
+    {
+      type: 'info', icon: 'doc',
+      title: 'מפת התלוש',
+      say: 'בכל תלוש יש שלושה חלקים. לחצו על כל חלק.',
+      intro: 'כל תלוש נראה קצת אחר, אבל בכולם יש שלושה חלקים. לחצו על כל חלק.',
+      rows: [
+        ['מי אתם', 'השם, תעודת הזהות, תאריך תחילת העבודה וחודש התשלום. טעות בפרטים האלה עלולה לפגוע בזכויות שלכם.'],
+        ['מה מגיע לכם', 'שכר בסיס, שעות נוספות, נסיעות, בונוסים. יחד זה הברוטו.'],
+        ['מה יורד', 'מס, ביטוח לאומי, ביטוח בריאות, פנסיה ועוד. מה שנשאר הוא הנטו.'],
+      ],
+    },
+    {
+      type: 'info', icon: 'doc', hideChapter: true,
+      title: 'למה נכנס פחות ממה שהבטיחו?',
+      say: 'מהברוטו לנטו. לחצו על כל שורה כדי להבין אותה.',
+      intro: 'ברוטו הוא השכר לפני ניכויים. נטו הוא מה שמגיע לבנק. לחצו על כל שורה.',
+      table: [
+        ['ברוטו (דוגמה)', money(noa.gross)],
+        [`פנסיה, חלק העובד ${percent(RATES.pension.employee)}`, minus(noa.pension)],
+        ['מס הכנסה', minus(noa.tax)],
+        ['ביטוח לאומי ובריאות', minus(noa.insurance)],
+        ['נטו משוער', money(noa.net)],
+      ],
+      rows: [
+        ['מס הכנסה', 'תשלום למדינה. השיעור עולה ככל שההכנסה עולה, ונקודות זיכוי מקטינות אותו.'],
+        ['ביטוח לאומי וביטוח בריאות', 'מממנים בין היתר קצבאות ואת שירותי קופת החולים.'],
+        ['פנסיה', `חיסכון לגיל פרישה. בדרך כלל ${percent(RATES.pension.employee)} מהשכר שלכם, והמעסיק מוסיף ${percent(RATES.pension.employer)} לפנסיה ו-${percent(RATES.pension.severance)} לפיצויים. אצל נועה: ${money(noaPension.employee)} מהשכר שלה, ועוד ${money(noaPension.employer + noaPension.severance)} מהמעסיק.`],
+        ['קרן השתלמות (אם יש)', 'חיסכון לטווח בינוני שלא כל מעסיק מציע. כדאי לשאול עליה לפני שחותמים.'],
+      ],
+    },
+    {
+      type: 'pensionCalculator', icon: 'coin',
+      title: 'כמה באמת נכנס לפנסיה?',
+      say: 'כמה באמת נכנס לפנסיה? הזיזו את העיגול על הפס.',
+      intro: 'הזיזו את העיגול על הפס לשכר שלכם. החישוב מניח שההפרשה לפנסיה היא מכל השכר.',
+    },
+    {
+      type: 'quiz', icon: 'talk',
+      title: '"את הטופס אמלא אחר כך"',
+      say: 'טופס מאה ואחת. נועה דוחה אותו. מה יקרה?',
+      intro: 'בטופס 101 מוסרים למעסיק את הפרטים שקובעים כמה מס יורד. נועה עוד לא הגישה אותו. מה עלול לקרות?',
+      answers: ['שום דבר', 'עלול לרדת לה יותר מס', 'המשכורת תגדל'],
+      correct: 1,
+      why: 'בלי הטופס המעסיק לא יודע אילו הנחות במס מגיעות לכם, ולכן עלול לרדת לכם יותר מס.',
+    },
+    {
+      type: 'quiz', icon: 'doc',
+      title: 'מצאו את הבעיה',
+      say: 'עכשיו אתם הבלשים. מצאו את הבעיה בתלוש של נועה.',
+      intro: 'נועה עבדה החודש 8 שעות נוספות ונסעה לעבודה באוטובוס. לחצו על השורה שחשודה.',
+      answers: [
+        `שכר בסיס: ${money(NOA.gross)}`,
+        'שעות נוספות: 0',
+        'נסיעות: מופיע תשלום',
+        `פנסיה עובד: ${percent(RATES.pension.employee)}`,
+      ],
+      correct: 1,
+      why: 'נועה עבדה 8 שעות נוספות, ובתלוש כתוב 0. שומרים את רישום השעות ופונים למחלקת השכר.',
+    },
+    {
+      type: 'quiz', icon: 'talk',
+      title: 'איך כותבים למחלקת השכר?',
+      say: 'איך פונים למחלקת השכר?',
+      intro: 'איזו הודעה תקבל טיפול הכי מהר?',
+      answers: [
+        '"התלוש שלי לא בסדר!!"',
+        '"היי, בתלוש של החודש לא מופיעות 8 שעות נוספות. מצרפת את דוח הנוכחות. אפשר לבדוק?"',
+        '"לא חשוב, אולי בחודש הבא"',
+      ],
+      correct: 1,
+      why: 'כתוב בה מה חסר, יש הוכחה, ויש בקשה ברורה.',
+    },
+    {
+      type: 'info', icon: 'coin',
+      title: 'שכר המינימום',
+      intro: 'זה הסכום הנמוך ביותר שמותר לשלם במשרה מלאה, מגיל 18. בודקים אותו לפני שבודקים ניכויים.',
+      table: [
+        [`חודשי למשרה מלאה, ${RATES.minimumWage.since}`, RATES.minimumWage.monthly.toLocaleString('he-IL') + ' ₪'],
+      ],
+      details: [
+        ['מה לא נספר במינימום?', 'שעות נוספות והחזר נסיעות משולמים מעבר לשכר המינימום. המעסיק לא יכול להחשיב אותם כחלק ממנו.'],
+        ['עובדים בשעה או במשרה חלקית?', 'יש שכר מינימום לשעה, והוא מופיע גם בתלוש. בדקו אותו מול השעות שעבדתם.'],
+      ],
+    },
+    {
+      type: 'info', icon: 'doc',
+      title: 'מה מגיע לכם מעבר לשכר',
+      intro: 'ארבע זכויות שכדאי לחפש בתלוש.',
+      details: [
+        ['נסיעות', `החזר לפי עלות הנסיעה בתחבורה ציבורית, עד תקרה של ${RATES.travelDailyMax.toFixed(2)} ₪ ליום. משולם על ימים שהגעתם בפועל.`],
+        ['חופשה', 'בשבוע עבודה של 5 ימים, בדרך כלל 12 ימי עבודה בשנה בשנים הראשונות. היתרה מופיעה בתלוש.'],
+        ['מחלה', 'צוברים 1.5 ימים בחודש. לפי החוק היום הראשון לא משולם, השני והשלישי 50%, ומהרביעי 100%. יש מקומות עם תנאים טובים יותר.'],
+        ['הבראה', `בדרך כלל אחרי שנת עבודה. 5 ימים בשנה הראשונה, ${RATES.recoveryPerDay} ₪ ליום במגזר הפרטי.`],
+      ],
+    },
+    {
+      type: 'taxBrackets', icon: 'chart',
+      title: 'מס הכנסה: מדרגות',
+      intro: 'השכר מתחלק למדרגות, ולכל מדרגה יש אחוז מס משלה. האחוז חל רק על החלק של השכר שנמצא באותה מדרגה.',
+      tip: '<b>טעות נפוצה:</b> "העלאה תעביר אותי למדרגה גבוהה, ואפסיד כסף". לא נכון: האחוז הגבוה חל רק על החלק שמעל הגבול.',
+    },
+    {
+      type: 'info', icon: 'chart',
+      title: 'נקודות זיכוי: ההנחה שלכם',
+      intro: `כל נקודה מורידה ${money(RATES.creditPointValue)} מהמס בחודש.`,
+      table: [
+        ['גבר, בסיס', `${RATES.basePoints.man} נקודות`],
+        ['אישה, בסיס', `${RATES.basePoints.woman} נקודות`],
+      ],
+      details: [
+        ['מי יכול לקבל עוד?', 'למשל חיילים משוחררים, בוגרי שירות לאומי, מסיימי תואר, הורים ועולים חדשים. כל זכאות בתנאים שלה, ומצהירים עליה בטופס 101.'],
+        ['ועוד הנחה: הפנסיה', `על הסכום שיורד לכם לפנסיה מקבלים הנחה במס (זיכוי) של ${percent(RATES.pensionCredit.rate)}, עד סכום מרבי.`],
+      ],
+    },
+    {
+      type: 'info', icon: 'chart',
+      title: 'ביטוח לאומי ובריאות',
+      intro: 'גם כאן יש שתי מדרגות: אחוז נמוך על החלק הראשון של השכר, ואחוז גבוה על החלק שמעליו.',
+      table: [
+        [`עד ${money(RATES.insurance.lowUpTo)}`, percent(RATES.insurance.lowRate)],
+        [`החלק שמעל, עד ${money(RATES.insurance.highUpTo)}`, percent(RATES.insurance.highRate)],
+      ],
+      details: [
+        ['על מה זה משלם?', 'ביטוח בריאות מממן את סל הבריאות. ביטוח לאומי קשור בין היתר לדמי לידה, אבטלה ופגיעה בעבודה.'],
+      ],
+    },
+    {
+      type: 'info', icon: 'chart',
+      title: 'החשבון המלא של נועה',
+      intro: `${money(NOA.gross)} ברוטו, הפרשה לפנסיה מכל השכר, ${NOA.points} נקודות זיכוי ומעסיק אחד.`,
+      donut: noa,
+      table: [
+        ['ברוטו', money(noa.gross)],
+        [`פנסיה ${percent(RATES.pension.employee)}`, minus(noa.pension)],
+        ['מס לפי מדרגות', money(noa.taxBefore)],
+        ['פחות נקודות זיכוי', minus(noa.pointsCredit)],
+        ['פחות זיכוי על פנסיה', minus(noa.pensionCredit)],
+        ['מס הכנסה בפועל', minus(noa.tax)],
+        ['ביטוח לאומי ובריאות', minus(noa.insurance)],
+        ['נטו משוער', money(noa.net)],
+      ],
+      tip: `עכשיו נועה יודעת לאן הלכו ${money(noa.gross - noa.net)}.`,
+    },
+    {
+      type: 'netCalculator', icon: 'chart',
+      title: 'מחשבון הנטו שלכם',
+      intro: `הזיזו את הפס לשכר שלכם, ובחרו נקודות זיכוי. זו הערכה לפי נתוני ${RATES.year}.`,
+      note: 'החישוב מניח מעסיק אחד, הפרשה לפנסיה מכל השכר, ובלי נקודות זיכוי או ניכויים נוספים.',
+    },
+    {
+      type: 'info', icon: 'chart',
+      title: 'שני מעסיקים? תיאום מס',
+      intro: 'כשיש יותר ממקור הכנסה אחד, בלי תיאום עלול לרדת יותר מדי מס.',
+      details: [
+        ['מה עושים?', 'מסמנים בטופס 101 שיש הכנסה נוספת, ועושים תיאום מס מול רשות המסים.'],
+        ['שילמתם יותר מדי?', 'אפשר לבקש החזר מס עד 6 שנים אחורה. שמרו את טופס 106 שהמעסיק נותן בסוף כל שנה.'],
+      ],
+    },
+    {
+      type: 'info', icon: 'doc',
+      title: 'המילון של התלוש',
+      intro: 'לחצו על מושג.',
+      details: [
+        ['ברוטו', 'השכר לפני ניכויים.'],
+        ['נטו', 'מה שנכנס לבנק.'],
+        ['זקיפת שווי', 'הטבה מהמעסיק, כמו ארוחות או רכב, שמשלמים עליה מס כאילו היא חלק מהשכר.'],
+        ['מס שולי', 'אחוז המס על כל שקל נוסף שתרוויחו, למשל אחרי העלאה.'],
+        ['טופס 106', 'סיכום שנתי של השכר והניכויים.'],
+      ],
+    },
+    {
+      type: 'checklist', icon: 'check', hideChapter: true,
+      title: '4 בדיקות בכל תלוש',
+      say: 'סמנו כל בדיקה שעשיתם.',
+      intro: 'סמנו כל בדיקה שעשיתם.',
+      items: [
+        { id: 'c1', text: 'הפרטים האישיים והחודש נכונים' },
+        { id: 'c2', text: 'השעות, כולל שעות נוספות, תואמות למה שעבדתם' },
+        { id: 'c3', text: 'הגשתם טופס 101 (תוך 7 ימים מתחילת העבודה, ושוב בכל שנה)' },
+        { id: 'c4', text: 'בדקתם את ההפרשה לפנסיה' },
+      ],
+      tip: '<b>מתי מתחילה הפנסיה?</b> מגיל 21 לגברים ו-20 לנשים. אם כבר יש לכם קרן פנסיה, מגיעה לכם הפרשה מהיום הראשון בעבודה, גם אם הכסף יועבר רק אחרי 3 חודשים. אם עוד אין לכם, ההפרשה מתחילה אחרי 6 חודשי עבודה.',
+    },
+  ],
+});
+</script>
+  <script>
+// סימולציה: שיחת השכר של נועה. כל צומת הוא רגע בשיחה.
+//   manager: מה רועי אומר.  options: מה נועה יכולה לענות.
+//   next: לאן התשובה מובילה.  note: ההסבר שמופיע בסיכום.  good: האם זו בחירה חזקה.
+// צומת עם end הוא סוף השיחה.
+// הסכומים בסימולציה הם חלק מהסיפור, ולא נתוני שוק אמיתיים.
+
+const FACTS_ANSWER = {
+  text: 'השנה לקחתי את דוחות הלקוחות. ההכנה ירדה משלושה ימים ליום אחד, ואני חונכת שתי עובדות חדשות.',
+  next: 'ask', good: true,
+  note: 'שתי עובדות ומספר אחד. עם זה רועי יכול לבקש אישור מההנהלה.',
+};
+const ASK_NUMBER = {
+  text: 'בדקתי טווחי שכר לתפקיד. אני מבקשת 10,000 ₪.',
+  next: 'budget', good: true,
+  note: 'סכום ברור, עם נימוק. קל יותר לענות על מספר מאשר על "קצת יותר".',
+};
+
+const SALARY_TALK = {
+  me: 'נועה', other: 'רועי',   // מי התלמיד, ומי הצד השני
+  start: 'open',
+  nodes: {
+    open: {
+      scene: 'יום שני בבוקר. איך נועה פותחת את הנושא מול רועי, המנהל שלה?',
+      options: [
+        { text: 'רועי, אפשר לקבוע 20 דקות השבוע? אני רוצה לדבר על התפקיד ועל השכר שלי.', next: 'meeting', good: true, note: 'רועי יודע על מה השיחה ויכול להתכונן. אין הפתעות.' },
+        { text: 'יש לך דקה? אני חייבת העלאה.', next: 'hallway', note: 'כשמבקשים בין לבין, במסדרון, מקבלים תשובה מהירה ולא רצינית.' },
+        { text: 'אם אין העלאה, אני מתחילה לחפש עבודה.', next: 'threat', note: 'אחרי איום כזה מדברים על הנאמנות שלך, ולא על מה שתרמת.' },
+      ],
+    },
+    hallway: {
+      manager: 'עכשיו? אני בדרך לישיבה. על מה מדובר?',
+      options: [
+        { text: 'צודק, זה לא הרגע. אפשר לקבוע 20 דקות השבוע?', next: 'meeting', good: true, note: 'תיקון טוב. עדיף לדחות ביומיים מאשר לקבל "לא" בחצי דקה.' },
+        { text: 'על זה שמגיע לי יותר.', next: 'meetingCold', note: '"מגיע לי" הוא תחושה. הוא מוביל לוויכוח, ולא להחלטה.' },
+      ],
+    },
+    threat: {
+      manager: 'זה נשמע לי כמו אולטימטום. בסדר, נדבר מחר.',
+      options: [
+        { text: 'לא ניסחתי נכון. אני רוצה להישאר, ולדבר על השכר בצורה מסודרת.', next: 'meeting', good: true, note: 'הודאה קצרה מחזירה את השיחה למסלול.' },
+        { text: 'ככה אני מרגישה, וזה המצב.', next: 'meetingCold', note: 'השיחה תתקיים, אבל רועי יגיע אליה בהרגשה שמאיימים עליו.' },
+      ],
+    },
+    meeting: {
+      manager: 'אני מקשיב. מה רצית להגיד?',
+      options: [
+        FACTS_ANSWER,
+        { text: 'אני עובדת ממש קשה, ונשארת עד מאוחר.', next: 'vague', note: 'מאמץ הוא חשוב, אבל מנהל צריך להראות תוצאה.' },
+        { text: 'שמעתי שלמישהי אחרת משלמים יותר.', next: 'compare', note: 'כשמשווים לאדם אחר, מפסיקים לדבר עלייך.' },
+      ],
+    },
+    meetingCold: {
+      manager: 'יש לי רבע שעה. למה שנעלה את השכר?',
+      options: [
+        FACTS_ANSWER,
+        { text: 'כי עברה שנה, וככה מקובל.', next: 'vague', note: 'ותק הוא הזדמנות לשיחה, ולא נימוק בפני עצמו.' },
+      ],
+    },
+    vague: {
+      manager: 'כולם כאן עובדים קשה. תני לי משהו קונקרטי.',
+      options: [
+        FACTS_ANSWER,
+        { text: 'אתה אמור לדעת מה אני עושה.', next: 'askWeak', note: 'מנהלים לא זוכרים הכול. לכן כדאי להגיע עם רשימת הישגים.' },
+      ],
+    },
+    compare: {
+      manager: 'אני לא מדבר על שכר של אחרים. בואי נדבר עלייך.',
+      options: [
+        FACTS_ANSWER,
+        { text: 'אבל זה לא הוגן.', next: 'askWeak', note: 'גם אם זה נכון, בלי עובדות עלייך אין לרועי עם מה להתקדם.' },
+      ],
+    },
+    ask: {
+      manager: 'נכון, אני רואה את זה. על כמה את חושבת?',
+      options: [
+        ASK_NUMBER,
+        { text: 'לא יודעת, מה שנראה לך.', next: 'low', note: 'מי שלא אומר מספר, מקבל את המספר של הצד השני.' },
+        { text: '13,000 ₪, ופחות מזה לא מתאים לי.', next: 'tooHigh', note: 'מספר גבוה בלי הסבר, ובלי מקום לזוז.' },
+      ],
+    },
+    askWeak: {
+      manager: 'אני לא בטוח שיש לי עם מה ללכת להנהלה. על כמה את חושבת?',
+      options: [
+        { text: 'בדקתי טווחי שכר לתפקיד. אני מבקשת 10,000 ₪.', next: 'budgetWeak', note: 'המספר טוב, אבל חסרות העובדות שמצדיקות אותו.' },
+        { text: 'לא יודעת, מה שנראה לך.', next: 'budgetWeak', note: 'בלי עובדות ובלי מספר, קל מאוד לדחות את השיחה.' },
+      ],
+    },
+    low: {
+      manager: 'אז נעשה תוספת של 200 ₪ ונתקדם, בסדר?',
+      options: [
+        { ...ASK_NUMBER, text: 'תודה. לפי מה שבדקתי הטווח לתפקיד גבוה יותר. אני מבקשת 10,000 ₪.', note: 'הצעה ראשונה היא לא סוף השיחה. תודה, ואז מספר.' },
+        { text: 'טוב, תודה.', next: 'endSmall', note: 'הסכמה מהירה סוגרת את הנושא, לפעמים לשנה.' },
+      ],
+    },
+    tooHigh: {
+      manager: 'זה רחוק מאוד ממה שיש לנו. לפי מה קבעת?',
+      options: [
+        { ...ASK_NUMBER, text: 'לפי הטווחים שבדקתי, 10,000 ₪ מתאים יותר. אפשר לדבר על זה?', note: 'אפשר לרדת בסכום. כשמסבירים למה, הבקשה נשארת רצינית.' },
+        { text: 'זה מה שאני שווה.', next: 'endClosed', note: 'בלי נימוק ובלי גמישות, לרועי נשאר רק לסרב.' },
+      ],
+    },
+    budget: {
+      manager: 'אני רוצה לעזור, אבל התקציב לחצי השנה הזאת סגור.',
+      options: [
+        { text: 'מה צריך לקרות כדי שזה יאושר, ומתי נחזור לזה?', next: 'plan', good: true, note: 'השאלה הזאת הופכת "לא" לתנאים ולתאריך.' },
+        { text: 'אפשר לעשות את זה בשני שלבים? חלק עכשיו וחלק בעוד חצי שנה.', next: 'endSteps', good: true, note: 'הצעה שעוזרת למנהל לפתור את הבעיה שלו.' },
+        { text: 'הבנתי, לא נורא.', next: 'endVague', note: 'רועי כמעט הסכים. עוד שאלה אחת הייתה משנה את הסוף.' },
+      ],
+    },
+    budgetWeak: {
+      manager: 'כרגע אין לי מה להציג להנהלה. נדבר בהמשך.',
+      options: [
+        { text: 'הוגן. אכין דף עם הישגים ומספרים. אפשר לקבוע לעוד שבועיים?', next: 'endSecond', good: true, note: 'גם שיחה חלשה יכולה להסתיים בתאריך.' },
+        { text: 'אז אין טעם לדבר.', next: 'endClosed', note: 'תסכול מובן, אבל הוא סוגר דלת שעוד הייתה פתוחה.' },
+      ],
+    },
+    plan: {
+      manager: 'אם תובילי גם את הדוח הרבעוני, אוכל להגיש את זה להנהלה באפריל.',
+      options: [
+        { text: 'מעולה. אשלח לך היום מייל קצר עם היעד, הסכום והתאריך.', next: 'endPlan', good: true, note: 'סיכום בכתב מונע "לא זוכר שסיכמנו".' },
+        { text: 'סגור, נדבר באפריל.', next: 'endVerbal', note: 'סיכום טוב, אבל רק בעל פה.' },
+      ],
+    },
+
+    endPlan: { end: true, title: 'תוכנית עם תאריך', manager: 'מצוין, מחכה למייל.', result: 'אין העלאה היום, אבל יש יעד, סכום ומועד בכתב. באפריל השיחה תתחיל מהסיכום הזה ולא מאפס.' },
+    endSteps: { end: true, title: 'העלאה בשני שלבים', manager: 'זה אפשרי. 9,500 ₪ מהחודש הבא, ואת השאר נבחן בעוד חצי שנה.', result: 'נועה קיבלה 500 ₪ ברוטו עכשיו. הצעד הבא: לבקש את שני השלבים בכתב.' },
+    endVerbal: { end: true, title: 'הסכמה בעל פה', manager: 'סגור.', result: 'הכיוון טוב, אבל באפריל כל אחד עלול לזכור משהו אחר. מייל של שלוש שורות היה מונע את זה.' },
+    endSmall: { end: true, title: 'תוספת קטנה', manager: 'יופי, סגרנו.', result: 'נועה קיבלה 200 ₪ ברוטו. היא לא אמרה כמה רצתה באמת, ולכן רועי בטוח שהנושא נפתר.' },
+    endVague: { end: true, title: 'נדבר מתישהו', manager: 'תודה על ההבנה.', result: 'שיחה נעימה בלי תוצאה. אין תנאים, אין תאריך, ואין סיבה שמישהו יחזור לזה.' },
+    endSecond: { end: true, title: 'הזדמנות שנייה', manager: 'בסדר. תקבעי לנו זמן.', result: 'השיחה הראשונה לא הצליחה, אבל יש תאריך חדש ושבועיים להכין רשימת הישגים.' },
+    endClosed: { end: true, title: 'הדלת נסגרה', manager: 'אז כנראה שנעצור כאן.', result: 'אין העלאה ואין המשך. אפשר לתקן: לחכות כמה ימים, ולבקש שיחה חדשה עם עובדות.' },
+  },
+};
+</script>
+  <script>
+// יום 2: זכויות ושכר.
+// עובדות החוק נבדקו ב-12/2026 מול "כל זכות" ומקורות משניים. צריך אישור של חשב שכר לפני מכירה.
+//   תנאי עבודה:   kolzchut.org.il/he/הודעה_על_תנאי_העבודה
+//   מועד השכר:    kolzchut.org.il/he/מועד_תשלום_השכר
+//   שעות נוספות:  kolzchut.org.il/he/גמול_עבור_שעות_נוספות
+//   הודעה מוקדמת: kolzchut.org.il/he/הודעה_מוקדמת_להתפטרות
+
+const overtime = RATES.overtime;
+const noaOvertime = calculateOvertime(NOA.gross, 8, 0);
+
+COURSE.push({
+  mapTitle: 'זכויות ושכר',
+  chapter: 'פרק 2: זכויות ושכר',
+  goals: ['מה המעסיק חייב לתת לכם בכתב', 'כמה שוות השעות הנוספות שלכם', 'איך מתכוננים לשיחת שכר'],
+  next: 'אחרי שיודעים כמה נכנס, מחליטים לאן זה הולך.',
+  slides: [
+    {
+      type: 'opener', icon: 'doc',
+      title: 'מה מגיע לכם, ואיך מבקשים יותר',
+      say: 'פרק שני. קודם נבדוק מה חייבים לתת לכם, ואז נתאמן על שיחת שכר.',
+      intro: 'קודם הזכויות שלכם. אחר כך מתאמנים על שיחת שכר, והתשובות שלכם קובעות איך היא תיגמר.',
+      autoNext: true,
+      paper: {
+        title: 'תנאי העבודה של נועה',
+        rows: [
+          ['תפקיד', 'רכזת לקוחות'],
+          ['שכר חודשי', money(NOA.gross)],
+          ['שבוע עבודה', `${RATES.workHours.weekly} שעות`],
+          ['מנוחה שבועית', 'שבת'],
+        ],
+        stamp: 'חייב להגיע אליכם בכתב',
+      },
+    },
+    {
+      type: 'quiz', icon: 'talk',
+      title: '"אל תדאגי, סיכמנו בעל פה"',
+      say: 'נועה עובדת כבר חודשיים, ועדיין לא קיבלה שום דבר בכתב. מה נכון?',
+      intro: 'נועה עובדת כבר חודשיים, ועדיין לא קיבלה שום מסמך על תנאי העבודה. מה נכון?',
+      answers: ['זה תקין, סיכום בעל פה מספיק', 'המעסיק היה צריך לתת לה הודעה בכתב', 'מגיע לה מסמך רק אם תבקש'],
+      correct: 1,
+      why: 'המעסיק חייב למסור הודעה בכתב תוך 30 יום מתחילת העבודה, גם בלי שביקשתם. לנוער המועד הוא 7 ימים.',
+    },
+    {
+      type: 'info', icon: 'doc',
+      title: 'מה חייב להיות כתוב',
+      intro: 'ההודעה יכולה להיות מסמך נפרד או חלק מחוזה. חפשו בה את אלה.',
+      details: [
+        ['מי ומה', 'זהות המעסיק והעובד, תאריך תחילת העבודה, תיאור התפקיד ושם הממונה או תפקידו. אם החוזה לתקופה קצובה, גם התקופה.'],
+        ['כסף', 'כל התשלומים שתקבלו כשכר, לפי מה הם מחושבים (חודש או שעה), ומתי משלמים.'],
+        ['זמן', 'אורך יום העבודה או השבוע הרגיל, ויום המנוחה השבועי.'],
+        ['ומה אם משהו השתנה?', 'ברוב המקרים גם על שינוי בתנאים צריך להודיע בכתב תוך 30 יום. שינוי שמופיע בתלוש פטור מהודעה נפרדת.'],
+      ],
+      tip: '<b>מה עושים עם המסמך?</b> משווים אותו לתלוש הראשון: שכר, היקף משרה ותאריך התחלה.',
+    },
+    {
+      type: 'overtimeCalculator', icon: 'clock',
+      title: 'כמה שוות 8 השעות של נועה?',
+      say: 'זוכרים את שמונה השעות שחסרו בתלוש? בואו נראה כמה הן שוות.',
+      intro: `בפרק 1 גילינו ש-8 שעות נוספות של נועה לא נרשמו. ביום עבודה רגיל, על שתי השעות הנוספות הראשונות משלמים ${percent(overtime.first)} משכר השעה, ומהשעה השלישית ${percent(overtime.next)}.`,
+      note: `הערכה בברוטו, למשרה מלאה של ${RATES.workHours.monthly} שעות בחודש. על עבודה ביום המנוחה השבועי יש כללים אחרים.`,
+    },
+    {
+      type: 'info', icon: 'clock',
+      title: '"השעות הנוספות כלולות בשכר"',
+      intro: 'משפט נפוץ, ולא תמיד נכון. לחצו כדי לראות מה לבדוק.',
+      rows: [
+        ['יש תוספת גלובלית בתלוש', 'תוספת גלובלית היא סכום קבוע בכל חודש על שעות נוספות. מותר לשלם כך, אבל אם לפי השעות שעבדתם באמת מגיע לכם יותר, המעסיק צריך להשלים את ההפרש.'],
+        ['אין שום שורה כזאת', 'שאלו איפה השעות הנוספות מופיעות, ובקשו תשובה בכתב.'],
+        ['אתם לא רושמים שעות', 'התחילו היום. תאריך, שעת התחלה ושעת סיום. אם תהיה מחלוקת, רישום מסודר יעזור לכם יותר מזיכרון.'],
+      ],
+      tip: `אצל נועה, 8 שעות ב-${percent(overtime.first)} הן בערך ${money(noaOvertime.total)} ברוטו בחודש אחד.`,
+    },
+    {
+      type: 'quiz', icon: 'coin',
+      title: 'ה-10 לחודש, והחשבון ריק',
+      say: 'היום העשירי לחודש, והמשכורת עוד לא נכנסה. מה עושים קודם?',
+      intro: 'המשכורת של החודש שעבר עוד לא נכנסה. מה הצעד הראשון?',
+      answers: ['מחכים לסוף החודש', 'פונים היום בכתב ושואלים מתי השכר נכנס', 'מפסיקים להגיע לעבודה'],
+      correct: 1,
+      why: 'המועד לתשלום הוא סוף החודש. אם השכר לא נכנס עד ה-9 בחודש הבא, הוא נחשב "שכר מולן", כלומר שכר באיחור, ואפשר לדרוש עליו פיצוי.',
+    },
+    {
+      type: 'info', icon: 'clock',
+      title: 'עוזבים? יש לזה כללים',
+      intro: 'ההודעה המוקדמת לעובדים במשכורת חודשית תלויה בוותק. היא חלה עליכם, וגם על המעסיק.',
+      table: [
+        ['עד 6 חודשים', 'יום לכל חודש'],
+        ['מ-7 חודשים עד שנה', '6 ימים, ועוד 2.5 לכל חודש'],
+        ['אחרי שנה', 'חודש'],
+      ],
+      details: [
+        ['דוגמה: 8 חודשי עבודה', '6 ימים על חצי השנה הראשונה, ועוד 2.5 ימים על כל אחד משני החודשים הבאים. ביחד 11 ימים.'],
+        ['ואם עוזבים בלי הודעה?', 'המעסיק יכול לדרוש פיצוי בגובה השכר על הימים שחסרו. לכן מודיעים בכתב, עם תאריך.'],
+        ['עובדים לפי שעה?', 'החישוב שונה. בדקו אותו לפני שמודיעים.'],
+      ],
+    },
+    {
+      type: 'info', icon: 'talk',
+      title: 'משהו לא תקין? ארבעה צעדים',
+      intro: 'רוב הטעויות נפתרות בצעד השני. לכן מתחילים רגוע, ובכתב.',
+      list: [
+        '<b>אוספים:</b> תלוש, רישום שעות והודעה על תנאי העבודה',
+        '<b>כותבים:</b> מה חסר, על איזה חודש, ומה מבקשים',
+        '<b>קובעים תאריך:</b> "אשמח לתשובה עד יום חמישי"',
+        '<b>אם אין מענה:</b> פונים לייעוץ בזכויות עובדים או מגישים תלונה במשרד העבודה',
+      ],
+      tip: 'לא חותמים על מסמך שלא הבנתם. מותר לבקש זמן לקרוא.',
+    },
+    {
+      type: 'quiz', icon: 'chart',
+      title: 'איזה משפט יעזור לקבל העלאה?',
+      say: 'עוברים לשיחת השכר. איזה משפט הכי יעזור לנועה?',
+      intro: 'עוברים לשיחת השכר. ההכנה מתחילה ברשימה של דברים שעשיתם. איזה מהמשפטים הכי ישכנע את המנהל של נועה?',
+      answers: ['אני תמיד נשארת עד מאוחר', 'קיצרתי את הכנת הדוח משלושה ימים ליום אחד', 'אני ממש אוהבת את הצוות'],
+      correct: 1,
+      why: 'המשפט אומר מה נועה עשתה ומה השתפר, במספרים. עם זה המנהל יכול לשכנע גם את מי שמאשר את ההעלאה.',
+    },
+    {
+      type: 'info', icon: 'check',
+      title: 'מתכוננים ב-20 דקות',
+      intro: 'שלושה דברים להביא לשיחה.',
+      rows: [
+        ['שלושה הישגים', 'נוסחה פשוטה: מה עשיתי, מה השתנה, ובכמה. אין מספר? כתבו מה קרה לפני ומה קורה עכשיו.'],
+        ['טווח שכר', 'בדקו לפחות שלושה מקורות: מודעות דרושים, טבלאות שכר ואנשים באותו תפקיד. השוו תפקיד, ותק ואזור.'],
+        ['סכום אחד', 'בחרו מספר ברוטו שאתם יכולים להסביר, ומספר נמוך יותר שעדיין מתאים לכם. את השני שומרים לעצמכם.'],
+      ],
+      tip: '<b>מתי?</b> אחרי הצלחה, לפני שנקבע התקציב לשנה הבאה, או בשיחת משוב. לא באמצע משבר.',
+    },
+    {
+      type: 'pitch', icon: 'talk',
+      title: 'בונים את המשפט שלכם',
+      say: 'עכשיו תורכם. מלאו שלושה שדות וקבלו פתיחה לשיחה.',
+      intro: 'מלאו שלושה שדות. מה שתכתבו נשאר רק בדפדפן שלכם.',
+      fields: [
+        { id: 'pitch-did', label: 'מה עשיתי', example: 'לקחתי על עצמי את דוחות הלקוחות' },
+        { id: 'pitch-result', label: 'מה השתנה', example: 'ההכנה ירדה משלושה ימים ליום אחד' },
+        { id: 'pitch-sum', label: 'הסכום שאני מבקש/ת, בברוטו', example: '10,000' },
+      ],
+      // המילים בסוגריים מוחלפות במה שנכתב בשדות, לפי הסדר
+      template: 'בחודשים האחרונים {0}. התוצאה: {1}. בדקתי טווחי שכר לתפקיד, ואשמח לדבר על עדכון ל-{2} ₪ ברוטו.',
+    },
+    {
+      type: 'simulation', icon: 'talk',
+      title: 'השיחה עם רועי',
+      say: 'אתם נועה. שנה בתפקיד, תשעת אלפים שקל ברוטו. בחרו מה להגיד.',
+      intro: `אתם נועה: שנה בתפקיד, ${money(NOA.gross)} ברוטו. לכל בחירה יש תגובה אחרת, ואפשר לחזור אחורה ולנסות שוב.`,
+      talk: SALARY_TALK,
+    },
+    {
+      type: 'quiz', icon: 'talk',
+      title: 'מנהל אמר "לא" להעלאה. מה עושים?',
+      say: 'בדיקה קצרה. מנהל אמר "לא" להעלאה. מה עושים?',
+      answers: ['מוותרים', 'שואלים מה צריך לקרות ומתי נדבר שוב', 'מאיימים להתפטר'],
+      correct: 1,
+      why: 'כך יוצאים מהשיחה עם תנאים ותאריך, ולא רק עם "לא".',
+    },
+    {
+      type: 'checklist', icon: 'check',
+      title: 'המשימה שלכם',
+      say: 'עכשיו תורכם. סמנו כל משימה שביצעתם.',
+      items: [
+        { id: 't2_0', text: 'קראתי את ההודעה על תנאי העבודה' },
+        { id: 't2_3', text: 'השוויתי אותה לתלוש האחרון' },
+        { id: 't2_1', text: 'רשמתי 3 הישגים' },
+        { id: 't2_2', text: 'בדקתי טווח שכר לתפקיד שלי' },
+      ],
+    },
+  ],
+});
+</script>
+  <script>
+// התרגול של יום 3: החודש של נועה.
+// קודם מחלקים את הנטו לקופות, ואז עוברים אירוע אחרי אירוע.
+// הסכומים הם חלק מהסיפור, ולא ממוצעים אמיתיים.
+
+const NOA_MONTH = {
+  // הוצאות שכבר סגורות ולא ניתנות לשינוי החודש
+  fixed: [
+    ['שכר דירה, חלק בדירת שותפים', 3300],
+    ['חשבונות הבית', 500],
+    ['נסיעות וטלפון', 500],
+  ],
+
+  // הקופות שהתלמיד ממלא. start: הערך ההתחלתי של הסליידר
+  pockets: [
+    { id: 'food', name: 'אוכל לבית', min: 500, max: 2500, start: 1200 },
+    { id: 'fun', name: 'כיף', min: 0, max: 2500, start: 900 },
+    { id: 'cushion', name: 'הפתעות', min: 0, max: 2500, start: 0 },
+    { id: 'savings', name: 'חיסכון', min: 0, max: 2500, start: 0 },
+  ],
+
+  // from: מאיזו קופה משלמים.  before: כסף שכבר יצא מהקופה עד האירוע.
+  // later: סכום שיחכה לכם.  monthly: חיוב שיחזור בכל חודש.
+  events: [
+    {
+      when: 'שבוע 1',
+      text: 'חברים קובעים מסעדה, ואחריה הופעה.',
+      options: [
+        { text: 'מסעדה והופעה', cost: 380, from: 'fun', note: 'ערב יקר זה בסדר, אם הוא בתוך התוכנית.' },
+        { text: 'רק מסעדה', cost: 180, from: 'fun', note: 'עדיין יוצאים עם חברים, בפחות מחצי המחיר.' },
+        { text: 'מזמינים אותם לבשל אצלכם', cost: 70, from: 'food', note: 'אותם חברים, הרבה פחות כסף.' },
+      ],
+    },
+    {
+      when: 'שבוע 2',
+      text: 'הטלפון נפל והמסך נשבר.',
+      options: [
+        { text: 'מתקנים עכשיו', cost: 650, from: 'cushion', note: 'בדיוק בשביל זה יש קופת הפתעות.' },
+        { text: 'קונים חדש ב-12 תשלומים', cost: 250, from: 'cushion', monthly: 250, note: 'נראה זול החודש, אבל 12 תשלומים של 250 ₪ הם 3,000 ₪.' },
+        { text: 'מסתדרים עם מסך סדוק', cost: 0, from: 'cushion', later: 650, note: 'ההוצאה נדחתה. היא לא נעלמה.' },
+      ],
+    },
+    {
+      when: 'שבוע 2',
+      text: 'בפירוט האשראי מופיע מנוי של 60 ₪ ששכחתם ממנו.',
+      options: [
+        { text: 'מבטלים היום', cost: 60, from: 'fun', note: 'החודש כבר חויב, אבל זה נעצר כאן.' },
+        { text: 'אטפל בזה אחר כך', cost: 60, from: 'fun', monthly: 60, note: '60 ₪ בחודש הם 720 ₪ בשנה.' },
+      ],
+    },
+    {
+      when: 'שבוע 3',
+      text: 'הזמנה לחתונה של חברה מהעבודה.',
+      options: [
+        { text: 'מתנה של 350 ₪', cost: 350, from: 'cushion', note: 'אירועים יש בכל שנה, ואפשר לשמור להם כסף מראש.' },
+        { text: 'מתנה משותפת עם הצוות, 200 ₪', cost: 200, from: 'cushion', note: 'פתרון נפוץ, שחוסך לכולם.' },
+        { text: 'לא מגיעים, שולחים ברכה', cost: 0, from: 'cushion', note: 'גם זה בסדר. תקציב עוזר להחליט מה חשוב לכם יותר.' },
+      ],
+    },
+    {
+      when: 'שבוע 3',
+      text: 'מציעים לכם סוף שבוע בצפון.',
+      options: [
+        { text: 'נוסעים לשני לילות', cost: 900, from: 'fun', note: 'חופשה היא הוצאה מצוינת לחסוך אליה מראש.' },
+        { text: 'מצטרפים ליום אחד', cost: 250, from: 'fun', note: 'חלק מהחוויה, בפחות משליש מהמחיר.' },
+        { text: 'הפעם מוותרים', cost: 0, from: 'fun', note: 'עדיף לוותר מבחירה מאשר לוותר כי אין כסף.' },
+      ],
+    },
+    {
+      when: 'שבוע 4',
+      text: 'המקרר ריק. עד עכשיו כבר יצאו 900 ₪ על אוכל לבית.',
+      before: { food: 900 },
+      options: [
+        { text: 'קנייה רגילה', cost: 450, from: 'food', note: 'כדאי לזכור את הסכום הזה בתכנון של החודש הבא.' },
+        { text: 'קנייה עם רשימה, אחרי בדיקה במקפיא', cost: 330, from: 'food', note: 'רשימה היא כלי התקציב הכי פשוט שיש.' },
+      ],
+    },
+  ],
+};
+</script>
+  <script>
+// יום 3: תקציב. התרגול הגדול נמצא ב-month.js.
+const noaBudget = calculateBudget(noa.net);
+
+COURSE.push({
+  mapTitle: 'תקציב',
+  chapter: 'פרק 3: תקציב שעובד',
+  goals: ['לחלק את המשכורת לפני שהיא נגמרת', 'להתכונן להוצאות שמגיעות פעם בשנה', 'לתקן את התקציב כשמשהו משתבש'],
+  next: 'מה עושים עם הכסף שחסכתם.',
+  slides: [
+    {
+      type: 'opener', icon: 'coin',
+      title: 'לתת לכל שקל תפקיד',
+      say: 'פרק שלישי. מחליטים לאן הכסף הולך, לפני שהוא נגמר.',
+      intro: `לנועה נכנסו ${money(noa.net)}. קודם מחלקים אותם, ואחר כך בודקים אם התוכנית עובדת גם בחודש עם הפתעות.`,
+      autoNext: true,
+      // מהכרטיס האחורי לקדמי
+      cards: [
+        ['חיסכון', money(noaBudget.savings)],
+        ['כיף ורצונות', money(noaBudget.wants)],
+        ['הוצאות הכרחיות', money(noaBudget.needs)],
+      ],
+    },
+    {
+      type: 'quiz', icon: 'chart',
+      title: 'ה-20 לחודש, ונשארו 300 ₪',
+      say: 'העשרים לחודש, ונשארו לנועה שלוש מאות שקלים. מה הצעד הראשון?',
+      intro: 'נועה בטוחה שלא קנתה שום דבר מיוחד. מה הצעד הראשון שלה?',
+      answers: ['להפסיק לצאת מהבית', 'לעבור על החיובים של החודש האחרון', 'לבקש הגדלת מסגרת אשראי'],
+      correct: 1,
+      why: 'אי אפשר לתקן מה שלא רואים. ברוב המקרים אלה הרבה סכומים קטנים, ולא קנייה אחת גדולה.',
+    },
+    {
+      type: 'info', icon: 'doc',
+      title: 'שלושה סוגי הוצאות',
+      intro: 'בכל סוג חוסכים בדרך אחרת. לחצו על כל אחד.',
+      rows: [
+        ['קבועות', 'שכר דירה, טלפון, מנויים. קשה לשנות אותן באמצע החודש, אבל אם הוזלתם אחת מהן, תחסכו בכל חודש מחדש.'],
+        ['משתנות', 'אוכל, בילויים, קניות. כאן הכי קל לשנות משהו כבר היום.'],
+        ['לא חודשיות', 'מתנות, ביטוחים, רופא שיניים, חופשה. הן מפתיעות רק כי שוכחים אותן.'],
+      ],
+      tip: '<b>הטעות הנפוצה:</b> לתכנן לפי חודש "רגיל", בלי הפתעות. כמעט אין חודש כזה.',
+    },
+    {
+      type: 'sorting', icon: 'coin',
+      title: 'הכרחי או רצון?',
+      say: 'משחק מיון. הכרחי או רצון?',
+      buttons: ['הכרחי', 'רצון'],
+      hint: 'חשבו שוב: אפשר להסתדר בלי זה?',
+      // correct: 0 = הכפתור הראשון, 1 = השני
+      items: [
+        { text: 'שכר דירה', correct: 0 },
+        { text: 'משלוח אוכל', correct: 1 },
+        { text: 'חשבון חשמל', correct: 0 },
+        { text: 'עוד זוג נעליים, כשכבר יש', correct: 1 },
+        { text: 'נסיעות לעבודה', correct: 0 },
+        { text: 'מנוי סטרימינג', correct: 1 },
+      ],
+    },
+    {
+      type: 'budgetCalculator', icon: 'coin',
+      title: 'לאן הכסף הולך?',
+      say: [
+        'עכשיו נחלק את הכסף.',
+        'חלוקה נפוצה להתחלה: חמישים אחוז להוצאות הכרחיות, שלושים לכיף ועשרים לחיסכון.',
+        'הזיזו את הפס לנטו שלכם.',
+      ],
+      intro: 'חלוקה נפוצה להתחלה היא 50/30/20: חצי להוצאות הכרחיות, 30% לכיף ו-20% לחיסכון. הזיזו את הפס לנטו שלכם.',
+      note: 'זו רק נקודת התחלה. אם שכר הדירה גבוה, משנים את החלוקה.',
+      autoNext: true,
+    },
+    {
+      type: 'quiz', icon: 'doc',
+      title: 'שכר הדירה גדול מהרגיל. מה עושים?',
+      say: 'בדיקה קצרה. שכר הדירה גדול מהרגיל. מה עושים?',
+      answers: ['מוותרים על תקציב', 'משנים את החלוקה כך שתתאים לכם', 'לוקחים הלוואה כל חודש'],
+      correct: 1,
+      why: '50/30/20 היא רק נקודת התחלה, ולא חוק.',
+    },
+    {
+      type: 'yearlyCalculator', icon: 'clock',
+      title: 'ההוצאות שמגיעות פעם בשנה',
+      say: 'כמה צריך לשים בצד בכל חודש, כדי שההוצאות השנתיות לא יפתיעו?',
+      intro: 'כמה אתם מוציאים בשנה על כל אחד מאלה? הזיזו את הפסים, וראו כמה לשים בצד בכל חודש.',
+      items: [
+        { id: 'y0', name: 'מתנות וחגים', max: 6000, start: 1800 },
+        { id: 'y1', name: 'ביטוחים, רופאים ותיקונים', max: 10000, start: 1800 },
+        { id: 'y2', name: 'חופשה', max: 12000, start: 3000 },
+      ],
+      note: 'הערכים ההתחלתיים הם דוגמה. לא יודעים? חפשו את החיובים של השנה שעברה.',
+    },
+    {
+      type: 'info', icon: 'coin',
+      title: 'מינוס ותשלומים: מאיפה הכסף?',
+      intro: 'בשני המקרים מוציאים היום כסף מהמשכורת הבאה.',
+      details: [
+        ['מינוס בבנק', 'המינוס הוא הלוואה. בדרך כלל משלמים עליו ריבית, גם כשהוא בתוך המסגרת. בדקו בבנק מה הריבית שלכם.'],
+        ['תשלומים בלי ריבית', 'המחיר לא עולה, אבל כל תשלום מקטין את התקציב של החודשים הבאים. ספרו כמה תשלומים פתוחים יש לכם.'],
+        ['תשלומי קרדיט, או חיוב חודשי קבוע בכרטיס', 'כשמשלמים רק חלק מהחוב, היתרה בדרך כלל צוברת ריבית. בדקו שהכרטיס שלכם מחייב את מלוא הסכום.'],
+      ],
+      tip: '<b>בדיקה של דקה:</b> חברו את כל התשלומים הפתוחים בחודש הבא. זה הסכום שכבר הוצאתם מהמשכורת הבאה.',
+    },
+    {
+      type: 'month', icon: 'chart',
+      title: 'החודש של נועה',
+      say: 'עכשיו התוכנית פוגשת חודש אמיתי. חלקו את הכסף לקופות, והתחילו.',
+      intro: 'אתם נועה. חלקו לקופות את מה שנשאר אחרי ההוצאות הקבועות. קופה היא סכום למטרה אחת, כמו אוכל או כיף.',
+      month: NOA_MONTH,
+      net: noa.net,
+    },
+    {
+      type: 'quiz', icon: 'coin',
+      title: 'חרגתם ב-200 ₪ על אוכל. מה עושים?',
+      say: 'חרגתם במאתיים שקלים על אוכל. מה עושים?',
+      answers: ['מתחילים מחדש בחודש הבא', 'מעבירים 200 ₪ מקופה אחרת', 'לא רושמים את זה'],
+      correct: 1,
+      why: 'תקציב הוא תוכנית שמתעדכנת. העברה בין קופות היא חלק מהשיטה, ולא כישלון.',
+    },
+    {
+      type: 'info', icon: 'check',
+      title: 'בוחרים שיטה אחת',
+      intro: 'השיטה הטובה היא זו שתפתחו גם בעוד חודש.',
+      rows: [
+        ['אפליקציית הבנק או האשראי', 'מתאים למי שלא רוצה לרשום. נכנסים פעם בשבוע ובודקים כמה יצא בכל תחום.'],
+        ['טבלה פשוטה', 'שלוש עמודות: תאריך, סכום, קופה. מתאים למי שרוצה לראות הכול במקום אחד.'],
+        ['הפרדה בין חשבונות', 'כסף לכיף נמצא במקום נפרד מכסף לחשבונות. כשהוא נגמר, רואים מיד. בדקו קודם אם יש עמלות.'],
+      ],
+    },
+    {
+      type: 'checklist', icon: 'check',
+      title: 'המשימה שלכם',
+      say: 'עכשיו תורכם. סמנו כל משימה שביצעתם.',
+      items: [
+        { id: 't3_0', text: 'עברתי על הוצאות החודש האחרון' },
+        { id: 't3_1', text: 'חילקתי אותן להכרחי, רצונות וחיסכון' },
+        { id: 't3_3', text: 'רשמתי את ההוצאות הלא חודשיות שלי' },
+        { id: 't3_2', text: 'קבעתי סכום מרבי לסוג הוצאה אחד' },
+      ],
+    },
+  ],
+});
+</script>
+  <script>
+// יום 4: חיסכון ופנסיה.
+// נבדק ב-12/2026 מול תקצירי חיפוש. צריך אישור מקצועי לפני מכירה, ובמיוחד המס על משיכה מוקדמת.
+//   דמי ניהול:     kolzchut.org.il/he/דמי_ניהול_חשבון_ביטוח_פנסיוני
+//   קרן השתלמות:   kolzchut.org.il/he/קרן_השתלמות
+//   ביטוח שאירים:  kolzchut.org.il/he/ויתור_על_ביטוח_שאירים_במסגרת_הביטוח_הפנסיוני
+// לא ממליצים כאן על גוף, קרן או מסלול השקעה.
+
+const fees = RATES.pensionFees;
+const study = RATES.studyFund;
+
+// שני חוסכים שמפקידים אותו סכום כולל, בזמנים שונים
+const EARLY = { monthly: 300, years: 40 };
+const LATE = { monthly: 600, years: 20 };
+const exampleReturn = 0.04;
+const earlyTotal = projectSavings({ ...EARLY, annual: exampleReturn }).at(-1);
+const lateTotal = projectSavings({ ...LATE, annual: exampleReturn }).at(-1);
+
+COURSE.push({
+  mapTitle: 'חיסכון ופנסיה',
+  chapter: 'פרק 4: חיסכון ופנסיה',
+  goals: ['כמה כסף לשמור למקרה חירום', 'איך דמי הניהול משפיעים על הפנסיה', 'מה לבדוק לפני שמושכים כסף'],
+  next: 'איך הופכים את כל זה לשגרה של 10 דקות בשבוע.',
+  slides: [
+    {
+      type: 'opener', icon: 'coin',
+      title: 'קרן חירום, קרן השתלמות ופנסיה',
+      say: 'פרק רביעי. עושים סדר בחיסכון: לחירום, לעוד כמה שנים, ולפרישה.',
+      intro: 'כל חיסכון מיועד לזמן אחר: למקרה חירום, לעוד כמה שנים, או לפרישה. בפרק הזה תראו כמה הזמן ודמי הניהול משנים את הסכום שיהיה לכם.',
+      autoNext: true,
+      columns: [
+        ['קרן חירום', 'מחר', 34],
+        ['השתלמות', 'שנים', 62],
+        ['פנסיה', 'עשרות שנים', 100],
+      ],
+    },
+    {
+      type: 'quiz', icon: 'coin',
+      title: 'בשביל מה קרן חירום?',
+      say: 'בדיקה קצרה. בשביל מה קרן חירום?',
+      answers: ['חופשה מתוכננת', 'הוצאה לא צפויה', 'קניות בסוף העונה'],
+      correct: 1,
+      why: 'קרן חירום שמורה למה שאי אפשר לתכנן. לחופשה ולקניות חוסכים בנפרד.',
+    },
+    {
+      type: 'cushionCalculator', icon: 'clock',
+      title: 'מתי תהיה לכם קרן חירום?',
+      say: 'הזיזו את הפסים, וראו מתי קרן החירום שלכם תהיה מלאה.',
+      intro: 'יעד נפוץ הוא 3 עד 6 חודשי הוצאות הכרחיות. מתחילים מחודש אחד.',
+      note: 'חישוב פשוט, בלי ריבית. כדאי לקבוע הוראת קבע ליום שאחרי המשכורת.',
+    },
+    {
+      type: 'info', icon: 'check',
+      title: 'איפה שמים כסף לחירום?',
+      intro: 'שלוש שאלות שעוזרות לבדוק אם מקום מסוים מתאים לכסף של קרן החירום.',
+      rows: [
+        ['אפשר להוציא אותו מהר?', 'בדקו תוך כמה ימים הכסף מגיע לחשבון, ואם יש קנס, או תאריכים קבועים שרק בהם אפשר למשוך.'],
+        ['הוא יכול לרדת בערך?', 'כסף שתצטרכו בלי התראה לא אמור להיות תלוי במצב השוק באותו יום.'],
+        ['הוא נפרד מהחשבון היומיומי?', 'כסף שנשאר בחשבון הרגיל (עובר ושב) נגמר יחד עם הקניות. כשהוא במקום נפרד, קל יותר לא לגעת בו.'],
+      ],
+    },
+    {
+      type: 'quiz', icon: 'chart',
+      title: 'אותו סכום, זמן אחר',
+      say: 'נועה ורועי הפקידו אותו סכום כולל. למי יהיה יותר בגיל שישים וחמש?',
+      intro: `נועה חוסכת ${money(EARLY.monthly)} בחודש מגיל 25. רועי חוסך ${money(LATE.monthly)} בחודש מגיל 45. שניהם יפקידו עד גיל 65 בדיוק ${money(EARLY.monthly * 12 * EARLY.years)}. למי יהיה יותר?`,
+      answers: ['לשניהם אותו דבר', 'לנועה', 'לרועי'],
+      correct: 1,
+      why: `בהנחה של ${percent(exampleReturn)} בשנה, לנועה יהיו בערך ${money(Math.round(earlyTotal / 1000) * 1000)}, ולרועי ${money(Math.round(lateTotal / 1000) * 1000)}. הכסף שלה היה מושקע יותר זמן, וגם הרווחים עצמם הרוויחו.`,
+    },
+    {
+      type: 'info', icon: 'doc',
+      title: 'מה יש בתוך הפנסיה?',
+      intro: 'קרן פנסיה מקיפה היא חיסכון וביטוח ביחד. לחצו על כל חלק.',
+      rows: [
+        ['חיסכון', `אצל נועה נכנסים ${money(noaPension.total)} בחודש: ${money(noaPension.employee)} ממנה, והשאר מהמעסיק. הכסף מושקע עד הפרישה.`],
+        ['ביטוח נכות', 'קצבה חודשית אם מצב בריאותי פוגע ביכולת לעבוד, לפי תנאי הקרן.'],
+        ['ביטוח שאירים', 'קצבה לבן או בת זוג ולילדים במקרה מוות.'],
+      ],
+      details: [
+        ['אין לכם בן זוג או ילדים?', 'אפשר לבקש לוותר על ביטוח השאירים, ואז יותר כסף הולך לחיסכון. בדקו עד מתי הוויתור בתוקף, ועדכנו את הקרן אם המצב המשפחתי משתנה.'],
+      ],
+    },
+    {
+      type: 'growth', icon: 'chart',
+      title: 'כמה עולים דמי ניהול?',
+      say: 'כמה עולים דמי ניהול לאורך ארבעים שנה? נחשו קודם, ואז בדקו.',
+      intro: 'דמי ניהול הם התשלום לקרן. יש שניים: אחוז מכל הפקדה, ואחוז בכל שנה מהצבירה, כלומר מכל הכסף שכבר נמצא בקרן.',
+      monthly: noaPension.total,
+      note: 'המחשה בלבד, לפי ערך הכסף היום. החישוב מניח הפקדה ותשואה (רווח) קבועות, ולא כולל את עלות הביטוח. תשואה אמיתית משתנה, ויכולה גם להיות שלילית.',
+    },
+    {
+      type: 'info', icon: 'chart',
+      title: 'בודקים את דמי הניהול שלכם',
+      intro: 'בקרן פנסיה מקיפה יש שני מספרים: אחוז מכל הפקדה, ואחוז מהצבירה. חפשו את שניהם.',
+      table: [
+        ['מהפקדה, הכי הרבה שמותר', percent(fees.max.deposit)],
+        ['מהצבירה בשנה, הכי הרבה שמותר', percent(fees.max.balance)],
+        ['קרן נבחרת, מהפקדה', 'עד ' + percent(fees.selected.deposit)],
+        ['קרן נבחרת, מהצבירה בשנה', 'עד ' + percent(fees.selected.balance)],
+      ],
+      details: [
+        ['איפה זה כתוב?', 'בדוח התקופתי של הקרן ובאזור האישי באתר שלה.'],
+        ['מה זו קרן נבחרת?', 'קרן שהמדינה בחרה בתהליך תחרותי, ושמתחייבת לדמי ניהול נמוכים למצטרפים חדשים. כל עובד יכול לבדוק אם זה מתאים לו.'],
+        ['מה אומרים בטלפון?', '"היי, אני משלם/ת X מההפקדה ו-Y מהצבירה. מה אפשר להציע לי, ולכמה זמן?" בקשו את התשובה בכתב.'],
+      ],
+      tip: 'דמי ניהול הם לא הכול. בודקים גם את מסלול ההשקעה, את הכיסוי הביטוחי ואת השירות.',
+    },
+    {
+      type: 'info', icon: 'talk',
+      title: 'החלפתם עבודה? הפנסיה באה איתכם',
+      intro: 'הכסף נשאר שלכם גם אחרי שעזבתם.',
+      details: [
+        ['במקום העבודה החדש', 'מוסרים את פרטי הקרן הקיימת, כדי שההפקדות ימשיכו לאותו מקום ולא תיפתח קרן נוספת.'],
+        ['כבר יש כמה קרנות?', 'אפשר לבדוק איחוד. לפני שמעבירים, בודקים שלא מאבדים כיסוי ביטוחי או תנאים טובים.'],
+        ['לא זוכרים איפה הכסף?', 'באתר "הר הכסף" של משרד האוצר אפשר לחפש חסכונות ששכחתם מהם, בלי תשלום.'],
+      ],
+      tip: 'לפני החלטה גדולה על הפנסיה, מדברים עם בעל רישיון פנסיוני. שאלו קודם מי משלם לו, כי זה יכול להשפיע על ההמלצה.',
+    },
+    {
+      type: 'quiz', icon: 'coin',
+      title: '"תמשכי את הפיצויים, זה הכסף שלך"',
+      say: 'נועה עזבה עבודה, וחבר מציע לה למשוך את כספי הפיצויים. מה הכי חשוב לדעת?',
+      intro: 'נועה עזבה עבודה, וחבר מציע לה למשוך את כספי הפיצויים ולנסוע. מה הכי חשוב שתדע קודם?',
+      answers: ['אין הבדל, זה כסף פנוי', 'משיכה עכשיו מקטינה את הפנסיה, ולפעמים יש עליה מס', 'אסור למשוך פיצויים בשום מצב'],
+      correct: 1,
+      why: 'חלק מהפיצויים יכול להיות פטור ממס, אבל כסף שמושכים עכשיו כבר לא יגדל עד הפרישה. על משיכה מוקדמת של שאר כספי הפנסיה משלמים בדרך כלל מס גבוה.',
+    },
+    {
+      type: 'info', icon: 'chart',
+      title: 'קרן השתלמות: לשאול לפני שחותמים',
+      intro: 'חיסכון לטווח בינוני עם הטבת מס. לא כל מעסיק חייב לתת אותה, ולכן היא חלק מהמשא ומתן.',
+      table: [
+        ['מהשכר שלכם, בדרך כלל', percent(study.employee)],
+        ['מהמעסיק, בדרך כלל', percent(study.employer)],
+        ['שכר מרבי להטבת המס', money(study.salaryCap)],
+        ['משיכה פטורה ממס', `אחרי ${study.years} שנים`],
+      ],
+      details: [
+        ['כמה זה שווה לנועה?', `בשכר של ${money(NOA.gross)}, המעסיק היה מוסיף ${money(NOA.gross * study.employer)} בחודש. מהשכר שלה היו יורדים ${money(NOA.gross * study.employee)}.`],
+        ['ואם מושכים לפני הזמן?', 'ברוב המקרים משלמים על המשיכה מס גבוה. יש חריגים, למשל בגיל פרישה.'],
+        ['חייבים ללמוד עם הכסף?', `לא. אחרי ${study.years} שנים אפשר להשתמש בו לכל מטרה.`],
+      ],
+    },
+    {
+      type: 'checklist', icon: 'check',
+      title: 'המשימה שלכם',
+      say: 'עכשיו תורכם. סמנו כל משימה שביצעתם.',
+      items: [
+        { id: 't4_0', text: 'קבעתי סכום לקרן חירום' },
+        { id: 't4_1', text: 'בדקתי איפה הפנסיה שלי ומה דמי הניהול' },
+        { id: 't4_2', text: 'בדקתי אם יש לי קרן השתלמות' },
+        { id: 't4_3', text: 'חיפשתי חסכונות ישנים ב"הר הכסף"' },
+      ],
+    },
+  ],
+});
+</script>
+  <script>
+// התרגול של יום 5: ערימת הדואר של נועה.
+// answer: today = מטפלים היום, keep = שומרים, trash = מוחקים.
+// השמות והסכומים הם חלק מהסיפור.
+
+const NOA_MAIL = {
+  actions: { today: 'לטפל היום', keep: 'לשמור', trash: 'למחוק' },
+  better: 'עדיף',
+  next: 'להודעה הבאה',
+  titles: ['הערימה נעלמה', 'כמעט הכול במקום', 'שווה סיבוב נוסף'],
+  closing: 'קוראים, מחליטים פעם אחת ועוברים להודעה הבאה. כך כדאי לעשות גם עם הדואר שלכם.',
+  scamNote: 'שימו לב להודעות ה-SMS: שם טעות עלולה לעלות הכי הרבה.',
+  items: [
+    { from: 'חשבות השכר', kind: 'מייל', text: 'מצורף תלוש השכר של החודש.', answer: 'keep', why: 'עושים את ארבע הבדיקות מפרק 1, ושומרים בתיקייה.' },
+    { from: 'חברת האשראי', kind: 'פירוט חיובים', text: 'GLBL SVC 4471, חיוב של 189 ₪. נועה לא מזהה את העסקה.', answer: 'today', why: 'פונים לחברת האשראי מיד. יש חשיבות למספר הימים שעברו מאז החיוב.' },
+    { from: 'מספר לא מוכר', kind: 'הודעת SMS', text: 'החבילה שלך ממתינה. לשחרור יש לשלם 3.90 ₪ בקישור.', answer: 'trash', scam: true, why: 'סכום קטן, לחץ וקישור הם סימנים להונאה. מחכים לחבילה? נכנסים לבד לאתר של חברת המשלוחים.' },
+    { from: 'קרן הפנסיה', kind: 'מייל', text: 'הדוח השנתי שלך מוכן לצפייה.', answer: 'keep', why: 'שם מופיעים דמי הניהול. שומרים, ומסמנים לבדוק בסקירה השנתית.' },
+    { from: 'אפליקציית כושר', kind: 'מייל', text: 'תקופת הניסיון מסתיימת מחר. לאחר מכן יחויבו 49.90 ₪ בחודש.', answer: 'today', why: 'מחליטים היום אם ממשיכים. מחר זה כבר חיוב קבוע.' },
+    { from: 'חנות בגדים', kind: 'מייל', text: 'רק היום! 40% הנחה על הכול.', answer: 'trash', why: 'הנחה על משהו שלא תכננתם היא עדיין הוצאה. אפשר גם להסיר את עצמכם מהרשימה.' },
+    { from: 'המעסיק הקודם', kind: 'מייל', text: 'מצורף טופס 106 לשנה שעברה.', answer: 'keep', why: 'הסיכום השנתי של השכר והמס. צריך אותו כדי לבדוק החזר מס.' },
+    { from: 'הבנק שלך', kind: 'הודעת SMS', text: 'חשבונך נחסם. יש להתחבר עכשיו בקישור כדי לשחרר אותו.', answer: 'trash', scam: true, why: 'לא נכנסים מהקישור. דואגים? פותחים את אפליקציית הבנק או מתקשרים למספר שעל גב הכרטיס.' },
+    { from: 'משאבי אנוש', kind: 'מייל', text: 'תזכורת: יש לעדכן טופס 101 עד יום חמישי.', answer: 'today', why: 'זה לוקח שתי דקות. בלי טופס מעודכן עלול לרדת יותר מס.' },
+    { from: 'חנות אלקטרוניקה', kind: 'קבלה', text: 'קבלה על אוזניות, כולל שנת אחריות.', answer: 'keep', why: 'בלי קבלה קשה יותר לממש אחריות. מצלמים ושומרים בתיקייה.' },
+  ],
+};
+</script>
+  <script>
+// יום 5: סדר ושגרה. נבדק ב-12/2026 מול תקצירי חיפוש.
+//   חיוב לא מוכר: חוק שירותי תשלום, he.wikisource.org/wiki/חוק_שירותי_תשלום
+//   ביטול מנוי:   חוק הגנת הצרכן, he.wikisource.org/wiki/חוק_הגנת_הצרכן
+//   שמירת מסמכים: המקורות לא אחידים. 7 שנים היא המלצה זהירה, ולא חובה בחוק.
+COURSE.push({
+  mapTitle: 'סדר ושגרה',
+  chapter: 'פרק 5: סדר ושגרה',
+  goals: ['מה בודקים בכל שבוע, חודש ושנה', 'מה עושים עם חיוב לא מוכר או קישור חשוד', 'לבטל מנויים שלא משתמשים בהם'],
+  next: 'איך עוברים את שלושת החודשים הראשונים בעבודה חדשה.',
+  slides: [
+    {
+      type: 'opener', icon: 'clock',
+      title: 'סדר בכסף ב-10 דקות בשבוע',
+      say: 'פרק חמישי. בונים שגרה קצרה, ששומרת על כל מה שלמדתם.',
+      intro: 'תקציב וחיסכון עובדים רק אם חוזרים אליהם. בפרק הזה בונים שגרה קצרה, שקל להתמיד בה.',
+      autoNext: true,
+      phone: {
+        title: 'יום ראשון, 20:00',
+        rows: [['תנועות בחשבון', '3 דק\''], ['חיובי אשראי', '3 דק\''], ['דואר וניירות', '2 דק\''], ['תשלומים קרובים', '2 דק\'']],
+        label: 'סדר בכסף',
+        value: '10 דקות',
+      },
+    },
+    {
+      type: 'quiz', icon: 'doc',
+      title: 'מה הכי עוזר להתמיד?',
+      say: 'בדיקה קצרה. מה הכי עוזר להתמיד?',
+      answers: ['לעשות הכול פעם בשנה', 'זמן קצר וקבוע', 'לזכור בעל פה'],
+      correct: 1,
+      why: 'קל יותר לשמור על הרגל קטן.',
+    },
+    {
+      type: 'info', icon: 'clock',
+      title: 'שבוע, חודש, שנה',
+      intro: 'יש דברים שבודקים בכל שבוע, ויש דברים שמספיק לבדוק פעם בשנה. לחצו על כל שורה.',
+      rows: [
+        ['בכל שבוע, 10 דקות', 'תנועות בחשבון, חיובי אשראי, ודואר שמחכה לטיפול.'],
+        ['בכל חודש, 20 דקות', 'ארבע הבדיקות בתלוש, עדכון הקופות לחודש הבא, ותשלומים פתוחים.'],
+        ['בכל שנה, שעה', 'טופס 101 בתחילת השנה, טופס 106 והחזר מס, דמי ניהול בפנסיה, ביטוחים ומנויים.'],
+      ],
+      tip: 'קובעים את הבדיקה השבועית מיד אחרי משהו שכבר קורה, כמו קפה של יום שישי.',
+    },
+    {
+      type: 'mail', icon: 'talk',
+      title: 'ערימת הדואר של נועה',
+      say: 'עשר הודעות מחכות לנועה. החליטו מה לעשות עם כל אחת.',
+      intro: 'עשר הודעות מחכות. לכל אחת החלטה אחת: לטפל היום, לשמור או למחוק.',
+      mail: NOA_MAIL,
+    },
+    {
+      type: 'info', icon: 'talk',
+      title: 'חיוב לא מוכר או קישור חשוד',
+      intro: 'שני מצבים שבהם מהירות חשובה.',
+      details: [
+        ['חיוב שאתם לא מזהים', 'קודם מחפשים את שם העסק, כי לפעמים השם בחיוב שונה מהשם בחנות. עדיין לא מוכר? פונים מיד לחברת האשראי, ומבקשים אישור בכתב.'],
+        ['למה למהר?', 'כשמודיעים תוך 30 יום, החוק מגן עליכם טוב יותר. אם מישהו קנה בשמכם באינטרנט או בטלפון, סופרים את 30 הימים מהיום שקיבלתם את דף החיוב.'],
+        ['לחצתם על קישור ומסרתם פרטים?', 'מתקשרים מיד לבנק או לחברת האשראי, מבקשים לחסום, ומחליפים סיסמה. אפשר לדווח גם למוקד 119 של מערך הסייבר הלאומי.'],
+      ],
+      tip: 'קוד שהגיע אליכם ב-SMS לא מוסרים לאף אחד. גם לא למי שאומר שהוא מהבנק.',
+    },
+    {
+      type: 'subscriptions', icon: 'coin',
+      title: 'המנויים של נועה',
+      say: 'שישה מנויים. כבו את מה שלא שווה את הכסף, וראו כמה נחסך בשנה.',
+      intro: 'כבו את מה שהייתם מבטלים, וראו כמה זה בשנה.',
+      items: [
+        { id: 's0', name: 'חדר כושר', price: 199, used: 'ביקור אחרון לפני חודשיים' },
+        { id: 's1', name: 'סטרימינג סרטים', price: 55, used: 'בשימוש כל שבוע' },
+        { id: 's2', name: 'סטרימינג נוסף', price: 45, used: 'סדרה אחת, הסתיימה' },
+        { id: 's3', name: 'מוזיקה', price: 24, used: 'בשימוש כל יום' },
+        { id: 's4', name: 'אחסון בענן', price: 12, used: 'כל התמונות שם' },
+        { id: 's5', name: 'אפליקציית שפות', price: 38, used: 'שיעור אחד מאז ההרשמה' },
+      ],
+      details: [
+        ['איך מבטלים?', 'שולחים הודעה שאפשר להוכיח, כמו מייל או טופס באתר, עם שם ומספר זהות. שומרים צילום מסך, ובודקים שהחיוב נעצר.'],
+        ['אומרים לכם שאי אפשר לבטל?', 'בהרבה מנויים יש זכות לבטל גם באמצע התקופה. התנאים משתנים לפי סוג העסקה, ואפשר לבדוק באתר הרשות להגנת הצרכן.'],
+      ],
+    },
+    {
+      type: 'info', icon: 'doc',
+      title: 'תיקייה אחת לכל המסמכים',
+      intro: 'תיקייה דיגיטלית אחת בשם "כסף ועבודה" מספיקה. מה נכנס אליה, ולכמה זמן כדאי לשמור?',
+      table: [
+        ['תלושים וטופס 106', 'לפחות 7 שנים'],
+        ['חוזה ותנאי עבודה', 'כל זמן העבודה + 7 שנים'],
+        ['דוחות פנסיה', 'לשמור תמיד'],
+        ['קבלות עם אחריות', 'עד סוף האחריות'],
+      ],
+      details: [
+        ['איך קוראים לקבצים?', 'שנה, חודש ואז תיאור: "2026-12 תלוש". כך הם מסתדרים לבד לפי תאריך.'],
+        ['למה 7 שנים?', 'זו המלצה זהירה, ולא חובה בחוק. החזר מס, למשל, אפשר לבקש עד 6 שנים אחורה.'],
+      ],
+      tip: 'יש בתיקייה מספר זהות ופרטי שכר. שמרו אותה במקום עם סיסמה ואימות דו-שלבי.',
+    },
+    {
+      type: 'routine', icon: 'clock',
+      title: 'בונים את השגרה שלכם',
+      say: 'עכשיו תורכם. בחרו יום, שעה ומשימות, והוסיפו ליומן.',
+      intro: 'בחרו יום, שעה ומה בודקים. נסו להישאר ב-10 דקות.',
+      tasks: [
+        { id: 'r0', text: 'תנועות בחשבון', minutes: 3, on: true },
+        { id: 'r1', text: 'חיובי אשראי', minutes: 3, on: true },
+        { id: 'r2', text: 'דואר וניירות', minutes: 2, on: true },
+        { id: 'r3', text: 'תשלומים קרובים', minutes: 2, on: true },
+        { id: 'r4', text: 'מצב הקופות', minutes: 3 },
+        { id: 'r5', text: 'סידור התיקייה', minutes: 4 },
+      ],
+    },
+    {
+      type: 'checklist', icon: 'check',
+      title: 'המשימה שלכם',
+      say: 'עכשיו תורכם. סמנו כל משימה שביצעתם.',
+      items: [
+        { id: 't5_0', text: 'קבעתי תזכורת שבועית' },
+        { id: 't5_1', text: 'פתחתי תיקיית "כסף ועבודה"' },
+        { id: 't5_3', text: 'שמרתי בה את התלוש האחרון' },
+        { id: 't5_2', text: 'בדקתי את המנויים שלי' },
+      ],
+    },
+  ],
+});
+</script>
+  <script>
+// שלוש שיחות קצרות ליום 6. אותו מבנה כמו salary-talk.js.
+
+const FIRST_MISTAKE = {
+  me: 'נועה', other: 'רועי', start: 'open',
+  nodes: {
+    open: {
+      scene: 'שבוע שלישי בעבודה. נועה מגלה שבדוח שיצא אתמול ללקוח יש מספר שגוי. אף אחד עוד לא שם לב.',
+      options: [
+        { text: 'רועי, מצאתי טעות בדוח ששלחתי אתמול. הסכום בעמוד 2 שגוי. אפשר שתי דקות?', next: 'told', good: true, note: 'מוקדם, קצר ועם העובדה המרכזית. קל להתחיל לתקן.' },
+        { text: 'לחכות. אולי הלקוח לא ישים לב.', next: 'found', note: 'טעות קטנה שמתגלה מאוחר הופכת לשאלה של אמון.' },
+        { text: 'לשלוח ללקוח קובץ מתוקן, בלי לספר לאף אחד.', next: 'surprised', note: 'התיקון נכון, אבל רועי ישמע על זה מהלקוח.' },
+      ],
+    },
+    told: {
+      manager: 'טוב שאמרת. מה את מציעה?',
+      options: [
+        { text: 'הכנתי קובץ מתוקן ונוסח קצר ללקוח. אם זה מתאים לך, אני שולחת עכשיו.', next: 'endTrust', good: true, note: 'הגעת עם פתרון, ולא רק עם בעיה.' },
+        { text: 'לא יודעת. אני ממש מצטערת, אני תמיד עושה כאלה דברים.', next: 'endHelp', note: 'התנצלות אחת מספיקה. ביקורת עצמית לא מקדמת את התיקון.' },
+      ],
+    },
+    found: {
+      manager: 'הלקוח התקשר. הוא אומר שיש טעות בדוח. ידעת על זה?',
+      options: [
+        { text: 'כן. ראיתי אתמול, והייתי צריכה לומר לך מיד. הנה הקובץ המתוקן.', next: 'endRepair', good: true, note: 'האמת מאוחרת, אבל היא עצרה את הנזק.' },
+        { text: 'לא, זו פעם ראשונה שאני שומעת.', next: 'endBroken', note: 'עכשיו יש שתי בעיות, והשנייה גדולה יותר.' },
+      ],
+    },
+    surprised: {
+      manager: 'הלקוח שאל אותי למה קיבל שתי גרסאות. מה קרה?',
+      options: [
+        { text: 'מצאתי טעות ותיקנתי. הייתי צריכה לעדכן אותך לפני השליחה, וכך אעשה מעכשיו.', next: 'endRepair', good: true, note: 'הסבר קצר, אחריות, ומה ישתנה.' },
+        { text: 'תיקנתי, אז אין בעיה.', next: 'endHelp', note: 'הדוח תוקן, אבל רועי עדיין הופתע מול לקוח.' },
+      ],
+    },
+    endTrust: { end: true, title: 'הטעות חיזקה את האמון', manager: 'מעולה, שלחי. ותודה שלא חיכית.', result: 'כולם טועים בחודשים הראשונים. מה שזוכרים הוא איך טיפלתם בזה.' },
+    endHelp: { end: true, title: 'נפתר, עם עזרה', manager: 'בסדר. בואי נעבור על זה ביחד.', result: 'הטעות מאחוריך. בפעם הבאה: מה קרה, מה התיקון, ומה ימנע את זה שוב.' },
+    endRepair: { end: true, title: 'האמון נפגע, ותוקן', manager: 'תודה על הכנות. בפעם הבאה תגידי לי קודם.', result: 'יצאת מזה, אבל שיחה של שתי דקות אתמול הייתה חוסכת את זו של היום.' },
+    endBroken: { end: true, title: 'השקר הזיק יותר מהטעות', manager: 'במערכת רואים שפתחת את הקובץ אתמול בערב.', result: 'על טעות בדוח שוכחים. על תשובה לא נכונה קשה יותר לשכוח.' },
+  },
+};
+
+const UNCLEAR_TASK = {
+  me: 'נועה', other: 'רועי', start: 'open',
+  nodes: {
+    open: {
+      scene: 'רועי עובר ליד השולחן ואומר: "תכיני לי משהו על הלקוחות עד מחר". ומתחיל ללכת.',
+      options: [
+        { text: 'רק כדי שאדייק: למי זה מיועד, ומה תרצה להחליט לפי זה?', next: 'clear', good: true, note: 'שאלה על המטרה חוסכת שעות של ניחושים.' },
+        { text: 'סגור!', next: 'guess', note: 'קל לענות מהר, עד שיושבים לעבוד ולא יודעים מה להכין.' },
+        { text: 'מה זאת אומרת "משהו"?', next: 'short', note: 'השאלה נכונה, אבל הניסוח נשמע כמו ביקורת.' },
+      ],
+    },
+    clear: {
+      manager: 'להנהלה. אני רוצה להחליט על אילו לקוחות להתמקד ברבעון הבא.',
+      options: [
+        { text: 'אז עמוד אחד, עשרת הגדולים ומה השתנה אצלם. אשלח לך טיוטה היום בארבע?', next: 'endSharp', good: true, note: 'סיכמת מה תכיני, כמה, ומתי בודקים באמצע.' },
+        { text: 'הבנתי, מחר זה אצלך.', next: 'endRisk', note: 'המטרה ברורה. אבל בלי טיוטה, רק בסוף תגלי אם הבנת אחרת.' },
+      ],
+    },
+    guess: {
+      scene: 'שעתיים אחר כך. לנועה יש 14 שקפים, והיא לא בטוחה שזה מה שרועי התכוון.',
+      options: [
+        { text: 'לשלוח לרועי ראשי פרקים: "זה הכיוון. מתאים, או לשנות?"', next: 'endRescue', good: true, note: 'אף פעם לא מאוחר לשאול. עדיף אחרי שעתיים מאשר אחרי יום.' },
+        { text: 'להמשיך. כבר השקעתי שעתיים.', next: 'endWaste', note: 'השעתיים כבר עברו. עדיף לשאול עכשיו מאשר לבזבז עוד שעתיים.' },
+      ],
+    },
+    short: {
+      manager: 'משהו שאפשר להראות להנהלה. למה, לא ברור?',
+      options: [
+        { text: 'רוצה לוודא שאכין את הדבר הנכון. מה ההנהלה צריכה להחליט?', next: 'clear', good: true, note: 'הסבר קצר למה שואלים, ואז שאלה ממוקדת.' },
+        { text: 'לא, הכול טוב.', next: 'guess', note: 'חזרת לנקודת ההתחלה, בלי התשובה.' },
+      ],
+    },
+    endSharp: { end: true, title: 'משימה ברורה', manager: 'בדיוק. מחכה לטיוטה.', result: 'שלוש שאלות מספיקות כמעט תמיד: למי זה, מה מחליטים לפי זה, ומתי בודקים טיוטה.' },
+    endRisk: { end: true, title: 'כיוון נכון, בלי בדיקה באמצע', manager: 'טוב, נראה מחר.', result: 'סיכוי טוב שזה יצליח. עם טיוטה באמצע הדרך היית יודעת את זה כבר היום.' },
+    endRescue: { end: true, title: 'נעצרת בזמן', manager: 'חצי מזה מספיק. רק עשרת הגדולים.', result: 'שעתיים הלכו, אבל לא יום שלם. בפעם הבאה השאלה תבוא לפני השקף הראשון.' },
+    endWaste: { end: true, title: '14 שקפים מיותרים', manager: 'יפה, אבל הייתי צריך עמוד אחד על עשרה לקוחות.', result: 'העבודה טובה, רק לא העבודה שביקשו. זו אחת הטעויות הנפוצות בהתחלה.' },
+  },
+};
+
+const HARD_FEEDBACK = {
+  me: 'נועה', other: 'רועי', start: 'open',
+  nodes: {
+    open: {
+      manager: 'אני רוצה לדבר על משהו. הדוחות מגיעים באיחור, וזה תוקע את הצוות.',
+      options: [
+        { text: 'תודה שאמרת. אפשר דוגמה, כדי שאבין איפה זה נתקע?', next: 'example', good: true, note: 'בקשת דוגמה הופכת הרגשה לא נעימה למידע.' },
+        { text: 'זה לא אני. אני מקבלת את הנתונים מאוחר.', next: 'defend', note: 'אולי זה נכון, אבל כתשובה ראשונה זה נשמע כמו התחמקות.' },
+        { text: 'סליחה, זה לא יקרה שוב.', next: 'promise', note: 'הבטחת לפני שהבנת. קשה לתקן בעיה שלא מכירים.' },
+      ],
+    },
+    example: {
+      manager: 'בשלושת השבועות האחרונים הדוח הגיע ביום שלישי במקום ביום שני.',
+      options: [
+        { text: 'אני מקבלת את הנתונים בשני בצהריים. אם אבקש אותם לראשון, אעמוד בזמן. ננסה חודש ונבדוק?', next: 'endPlan', good: true, note: 'סיבה, הצעה ותאריך בדיקה. זה כל מה שצריך.' },
+        { text: 'הבנתי, אשתדל יותר.', next: 'endTry', note: 'רצון טוב הוא לא תוכנית. מה בדיוק ישתנה ביום ראשון?' },
+      ],
+    },
+    defend: {
+      manager: 'יכול להיות. אבל לא ידעתי על זה עד עכשיו.',
+      options: [
+        { text: 'נכון, הייתי צריכה להגיד. אבקש את הנתונים מוקדם יותר, ואעדכן אותך אם זה נתקע.', next: 'endPlan', good: true, note: 'אפשר להסביר את הסיבה וגם לקחת אחריות על החלק שלך.' },
+        { text: 'אז עכשיו אתה יודע.', next: 'endTense', note: 'ניצחת בוויכוח, והדוח עדיין יאחר.' },
+      ],
+    },
+    promise: {
+      manager: 'טוב. ומה ישתנה?',
+      options: [
+        { text: 'אני רוצה להבין קודם. מתי בדיוק זה איחר?', next: 'example', good: true, note: 'עצירה וחזרה לעובדות. לגמרי בסדר.' },
+        { text: 'אעבוד מהר יותר.', next: 'endTry', note: 'אם הבעיה היא בנתונים שמאחרים, מהירות לא תעזור.' },
+      ],
+    },
+    endPlan: { end: true, title: 'משוב שהפך לתוכנית', manager: 'מצוין. נבדוק בעוד חודש.', result: 'בעוד חודש יהיה לך הישג לרשום: "הדוח מגיע בזמן כבר ארבעה שבועות". זה חומר לשיחת השכר.' },
+    endTry: { end: true, title: 'כוונה טובה, בלי תוכנית', manager: 'בסדר, נראה.', result: 'סביר שהשיחה תחזור. נסו לסיים משוב בפעולה אחת ובתאריך אחד.' },
+    endTense: { end: true, title: 'צדקת, אבל השיחה נעצרה', manager: 'טוב. בואי נעצור כאן.', result: 'קשה לשמוע ביקורת, וכולם מתגוננים לפעמים. מותר לומר: "אני צריכה לחשוב על זה, אפשר לחזור לזה מחר?"' },
+  },
+};
+</script>
+  <script>
+// יום 6: שלושת החודשים הראשונים. השיחות נמצאות ב-situations.js.
+// זכויות בתקופת ניסיון נבדקו ב-12/2026 מול תקצירי חיפוש, olam-haavoda.co.il/topics/probation
+COURSE.push({
+  mapTitle: '3 החודשים הראשונים',
+  chapter: 'פרק 6: 3 החודשים הראשונים',
+  goals: ['על מה להתרכז בכל אחד משלושת החודשים', 'מה אומרים כשטעיתם או כשמשימה לא ברורה', 'מתי קושי בעבודה הוא כבר לא תקין'],
+  next: 'נועה מקבלת הצעת עבודה, וכל מה שלמדתם נכנס להחלטה אחת.',
+  slides: [
+    {
+      type: 'opener', icon: 'chart',
+      title: 'איך מתחילים נכון בעבודה חדשה',
+      say: 'פרק שישי. מתכוננים לשלושת החודשים הראשונים בעבודה.',
+      intro: 'אף אחד לא מצפה שתדעו הכול. מצפים שתלמדו, שתשאלו, ושאפשר יהיה לסמוך עליכם.',
+      autoNext: true,
+      columns: [
+        ['לומדים', '30 יום', 34],
+        ['תורמים', '60 יום', 66],
+        ['מסכמים', '90 יום', 100],
+      ],
+    },
+    {
+      type: 'info', icon: 'clock',
+      title: 'תוכנית 30-60-90',
+      say: 'תוכנית שלושים שישים תשעים. שלושה שלבים שעוזרים להתחיל נכון.',
+      intro: 'שלושה שלבים שעוזרים להתחיל נכון. לחצו על כל אחד.',
+      rows: [
+        ['חודש 1: לומדים ומכירים', 'מי עושה מה, איך מקבלים החלטות, ומה נחשב הצלחה בתפקיד. שאלה טובה לשבוע הראשון: "מה הדבר הכי חשוב שאצליח בו עד סוף החודש?"'],
+        ['חודש 2: משימה אחת, מתחילתה ועד סופה', 'בחרו משהו קטן שאתם אחראים לו לבד. משימה קטנה שהסתיימה עדיפה על פרויקט גדול שנתקע.'],
+        ['חודש 3: משוב וסיכום', 'מבקשים שיחה, מציגים מה עשיתם, ומסכמים מה הלאה.'],
+      ],
+    },
+    {
+      type: 'simulation', icon: 'talk',
+      title: 'הטעות הראשונה',
+      say: 'נועה מצאה טעות בדוח שכבר נשלח. מה עושים?',
+      intro: 'שלושה רגעים שכמעט כולם עוברים. זה הראשון.',
+      talk: FIRST_MISTAKE,
+    },
+    {
+      type: 'simulation', icon: 'talk',
+      title: 'המשימה הלא ברורה',
+      say: 'רועי ביקש משהו על הלקוחות, עד מחר. מה עונים?',
+      intro: 'הרגע השני: ביקשו מכם משהו, ולא ברור מה.',
+      talk: UNCLEAR_TASK,
+    },
+    {
+      type: 'simulation', icon: 'talk',
+      title: 'המשוב הקשה',
+      say: 'רועי לא מרוצה מהדוחות. איך מגיבים?',
+      intro: 'הרגע השלישי: אומרים לכם משהו שלא נעים לשמוע.',
+      talk: HARD_FEEDBACK,
+    },
+    {
+      type: 'quiz', icon: 'talk',
+      title: 'מתי מבקשים משוב?',
+      say: 'בדיקה קצרה. מתי מבקשים משוב?',
+      answers: ['רק כשיש בעיה', 'באופן יזום, בלי לחכות לשנה', 'אף פעם'],
+      correct: 1,
+      why: 'משוב מוקדם מאפשר לתקן בזמן.',
+    },
+    {
+      type: 'info', icon: 'doc',
+      title: 'יומן הישגים: שורה בשבוע',
+      intro: 'בעוד שנה לא תזכרו מה עשיתם במרץ. שורה אחת בשבוע פותרת את זה.',
+      list: [
+        '<b>מה עשיתי:</b> בניתי טבלת מעקב לפניות',
+        '<b>מה השתנה:</b> תשובה ללקוח תוך יום במקום שלושה',
+        '<b>מי ראה:</b> רועי, וצוות השירות',
+      ],
+      tip: 'הרשימה הזאת תעזור לכם בשיחת השכר מפרק 2. הוסיפו אותה לשגרה השבועית מפרק 5.',
+    },
+    {
+      type: 'info', icon: 'check',
+      title: 'מתי זה לא רק "קשיי התחלה"?',
+      intro: 'לא כל קושי הוא חלק מהלמידה. אלה סימנים שכדאי לעצור ולבדוק.',
+      rows: [
+        ['אין תלוש, או אין תנאים בכתב', 'אלה חובות של המעסיק, גם בחודש הראשון. חזרו לארבעת הצעדים בפרק 2.'],
+        ['"אתם בתקופת ניסיון, זה לא מגיע לכם"', 'ככלל, תקופת ניסיון לא מבטלת זכויות כמו שכר, שעות נוספות והודעה מוקדמת. וגם אם רוצים לפטר אתכם, צריך קודם לתת לכם הזדמנות להגיב.'],
+        ['יחס פוגעני', 'צעקות, השפלות או הטרדה הם לא חלק מהתפקיד. תעדו, ופנו לאדם שאתם סומכים עליו, למשאבי אנוש או לגוף שמסייע לעובדים.'],
+      ],
+    },
+    {
+      type: 'pitch', icon: 'clock',
+      title: 'התוכנית שלכם ל-90 יום',
+      say: 'עכשיו תורכם. מטרה אחת לכל חודש.',
+      intro: 'מטרה אחת לכל חודש. כבר עובדים? חשבו על 90 הימים הבאים. מה שתכתבו נשאר בדפדפן שלכם.',
+      fields: [
+        { id: 'plan-1', label: 'חודש 1: מה אני רוצה ללמוד', example: 'להכיר את כל שלבי הטיפול בלקוח' },
+        { id: 'plan-2', label: 'חודש 2: מה אסיים', example: 'לבנות טבלת מעקב לפניות' },
+        { id: 'plan-3', label: 'חודש 3: עם מי אדבר, ועל מה', example: 'שיחת משוב עם המנהל על מה שלמדתי' },
+      ],
+      resultLabel: 'התוכנית שלכם',
+      template: 'חודש 1: {0}. חודש 2: {1}. חודש 3: {2}.',
+    },
+    {
+      type: 'checklist', icon: 'check',
+      title: 'המשימה שלכם',
+      say: 'עכשיו תורכם. סמנו כל משימה שביצעתם.',
+      items: [
+        { id: 't6_0', text: 'כתבתי מטרה אחת לכל חודש' },
+        { id: 't6_1', text: 'קבעתי שיחת משוב' },
+        { id: 't6_2', text: 'רשמתי הישג אחד מהשבוע האחרון' },
+      ],
+    },
+  ],
+});
+</script>
+  <script>
+// יום 7: הצעת העבודה שנועה קיבלה, והמשא ומתן עליה. המספרים הם חלק מהסיפור.
+
+const OFFER = {
+  base: 8600,            // שכר בסיס, ממנו מפרישים לפנסיה
+  globalOvertime: 1600,  // תוספת גלובלית, בדרך כלל בלי הפרשה לפנסיה
+  workdays: 21,
+  commuteNow: 20,        // דקות לכל כיוון
+  commuteNew: 50,
+  overtimeHours: 20,
+};
+OFFER.total = OFFER.base + OFFER.globalOvertime;
+
+const OFFER_TALK = {
+  me: 'נועה', other: 'מאיה', start: 'open',
+  nodes: {
+    open: {
+      manager: `אז מה את אומרת? אנחנו מאוד רוצים אותך. ${money(OFFER.total)}, ואפשר להתחיל בחודש הבא.`,
+      options: [
+        { text: 'תודה, זה משמח. אשמח לקבל את ההצעה המלאה בכתב, ולחזור אלייך עד יום חמישי.', next: 'written', good: true, note: 'הודית, ביקשת מסמך ונתת תאריך. מעסיק רציני יקבל את זה בהבנה.' },
+        { text: 'כן! אני מודיעה היום בעבודה.', next: 'rush', note: 'כשמתפטרים לפני שיש חוזה כתוב, כל הסיכון עלייך.' },
+        { text: 'זה נמוך. אני צריכה יותר.', next: 'why', note: 'לא אמרת כמה את רוצה ולמה, ולכן קשה להתקדם.' },
+      ],
+    },
+    rush: {
+      manager: 'איזה יופי! החוזה יגיע בשבועות הקרובים.',
+      options: [
+        { text: 'מעולה. אודיע בעבודה אחרי שאקבל ואקרא את החוזה. אפשר לקבל אותו עד יום חמישי?', next: 'written', good: true, note: 'עצרת בזמן. קודם חוזה, אחר כך הודעה.' },
+        { text: 'בסדר, אין לחץ.', next: 'endBlind', note: 'אם משהו משתנה עד אז, אין לך מה להראות.' },
+      ],
+    },
+    why: {
+      manager: 'למה את מתכוונת? זה יותר ממה שאת מרוויחה היום.',
+      options: [
+        { text: `הבסיס הוא ${money(OFFER.base)}, פחות מהבסיס שלי היום. אני רוצה לדבר על הרכב השכר, ולא רק על הסכום.`, next: 'structure', good: true, note: 'עברת מהסכום הכולל למה שיש בתוכו. שם נמצא ההבדל האמיתי.' },
+        { text: 'סתם, חשבתי שיהיה יותר.', next: 'endAsIs', note: 'בקשה בלי נימוק נעלמת מהר.' },
+      ],
+    },
+    written: {
+      manager: `שלחתי לך. כפי שתראי, ${money(OFFER.base)} בסיס ועוד ${money(OFFER.globalOvertime)} שעות נוספות גלובליות.`,
+      options: [
+        { text: 'ראיתי. הבסיס נמוך ממה שיש לי היום, וזה משפיע על הפנסיה. אפשר לדבר על הרכב השכר?', next: 'structure', good: true, note: 'שאלה ממוקדת, עם סיבה שקל להבין.' },
+        { text: 'נראה טוב, חותמת.', next: 'endAsIs', note: 'קראת, אבל לא השתמשת במה שגילית.' },
+        { text: 'בדקתי, וזה לא מתאים לי. תודה רבה על ההצעה.', next: 'endStay', good: true, note: 'סירוב מנומס אחרי בדיקה הוא החלטה טובה לא פחות.' },
+      ],
+    },
+    structure: {
+      manager: 'התקציב הכולל סגור. מה היית רוצה לשנות בתוכו?',
+      options: [
+        { text: 'בסיס של 9,400 ₪ והשאר גלובלי, ויומיים מהבית.', next: 'counter', good: true, note: 'בקשה שלא מגדילה את הסכום החודשי, ומשפרת גם פנסיה וגם זמן.' },
+        { text: 'קרן השתלמות מהיום הראשון.', next: 'counter', good: true, note: 'הטבה ששווה כסף אמיתי, גם כשהשכר עצמו לא משתנה.' },
+        { text: 'אם אין יותר כסף, אין על מה לדבר.', next: 'endStay', note: 'יש הרבה מה לשנות גם בלי להגדיל את הסכום.' },
+      ],
+    },
+    counter: {
+      manager: 'אני יכולה לאשר בסיס של 9,200 ₪ ויום אחד מהבית. קרן השתלמות אחרי שנה.',
+      options: [
+        { text: 'זה מתאים לי. תוכלי לשלוח חוזה מעודכן עם שלושת הדברים? אחתום אחרי שאקרא.', next: 'endDeal', good: true, note: 'הסכמת, וביקשת הכול בכתב. גם ההשתלמות "אחרי שנה" נכנסת לחוזה.' },
+        { text: 'סיכמנו! אני סומכת עלייך לגבי השאר.', next: 'endVerbal', note: 'מאיה יכולה להתחלף בעוד שנה. החוזה נשאר.' },
+      ],
+    },
+    endDeal: { end: true, title: 'הצעה טובה יותר, בכתב', manager: 'שולחת היום.', result: 'אותו סכום חודשי, אבל בסיס גבוה יותר, יום בלי נסיעה והשתלמות עם תאריך. עכשיו אפשר להודיע בעבודה, עם הודעה מוקדמת.' },
+    endVerbal: { end: true, title: 'הסכמה טובה, חוזה ישן', manager: 'נהדר, נתראה בחודש הבא!', result: 'התנאים השתפרו בשיחה, אבל החוזה עוד אומר 8,600 ₪. לפני חתימה, ודאו שכל מה שסוכם כתוב בו.' },
+    endAsIs: { end: true, title: 'התקבל כמו שהוא', manager: 'מעולה, ברוכה הבאה.', result: 'זו יכולה להיות החלטה נכונה, אם התפקיד עצמו שווה את זה. רק שכדאי להחליט אחרי ההשוואה, ולא לפניה.' },
+    endBlind: { end: true, title: 'התפטרות בלי חוזה', manager: 'אעדכן אותך.', result: 'נועה הודיעה על עזיבה בלי חוזה ביד. הסדר הנכון: הצעה בכתב, בדיקה, חתימה, ורק אז הודעה.' },
+    endStay: { end: true, title: 'נשארים, מתוך בחירה', manager: 'חבל, אבל מובן. נשמור על קשר.', result: 'ההצעה עדיין שווה משהו: עכשיו נועה יודעת מה מציעים בשוק, וזה חומר לשיחת השכר הבאה עם רועי.' },
+  },
+};
+
+// מבחן הסיום. משתמש באותו מנגנון של ערימת הדואר.
+const FINAL_EXAM = {
+  actions: { yes: 'נכון', no: 'לא נכון' },
+  better: 'התשובה:',
+  next: 'למשפט הבא',
+  titles: ['שליטה מלאה', 'כמעט הכול ברור', 'שווה לחזור על כמה פרקים'],
+  closing: 'לא צריך לזכור הכול. צריך לדעת מה לבדוק, ואיפה.',
+  items: [
+    { from: 'מדרגות מס', kind: 'פרק 1', text: 'העלאה שמעבירה אותי מדרגת מס מורידה לי את הנטו.', answer: 'no', why: 'אחוז המס הגבוה חל רק על החלק שמעל הגבול.' },
+    { from: 'טופס 101', kind: 'פרק 1', text: 'בלי טופס 101 עלול לרדת לי יותר מס.', answer: 'yes', why: 'המעסיק לא יודע אילו נקודות זיכוי מגיעות לכם.' },
+    { from: 'תנאי עבודה', kind: 'פרק 2', text: 'המעסיק חייב לתת לי תנאי עבודה בכתב גם אם לא ביקשתי.', answer: 'yes', why: 'תוך 30 יום מתחילת העבודה.' },
+    { from: 'שעות נוספות', kind: 'פרק 2', text: 'אם יש לי תוספת גלובלית, אף פעם לא יגיע לי יותר על שעות נוספות.', answer: 'no', why: 'אם לפי השעות שעבדתי באמת מגיע יותר, המעסיק צריך להשלים את ההפרש.' },
+    { from: 'חלוקת 50/30/20', kind: 'פרק 3', text: 'אם שכר הדירה שלי גבוה, אין טעם בתקציב.', answer: 'no', why: 'החלוקה היא רק נקודת התחלה, ומשנים אותה לפי הצורך.' },
+    { from: 'תשלומים', kind: 'פרק 3', text: '12 תשלומים בלי ריבית לא משפיעים על החודשים הבאים.', answer: 'no', why: 'כל תשלום מקטין את התקציב של החודש שבו הוא יורד.' },
+    { from: 'דמי ניהול', kind: 'פרק 4', text: 'הפרש קטן בדמי ניהול יכול להפוך לסכום גדול אחרי עשרות שנים.', answer: 'yes', why: 'הם נגבים בכל שנה, מכל מה שכבר נצבר.' },
+    { from: 'קרן השתלמות', kind: 'פרק 4', text: 'אחרי 6 שנים אפשר להשתמש בקרן השתלמות לכל מטרה.', answer: 'yes', why: 'גם אם המטרה היא לא לימודים.' },
+    { from: 'הודעה מהבנק', kind: 'פרק 5', text: 'קיבלתי מהבנק הודעה עם קישור. הדרך לבדוק היא ללחוץ עליו.', answer: 'no', why: 'נכנסים לבד לאפליקציה, או מתקשרים למספר שעל הכרטיס.' },
+    { from: 'טעות בעבודה', kind: 'פרק 6', text: 'אם אף אחד לא שם לב לטעות שלי, עדיף לחכות.', answer: 'no', why: 'טעות שמדווחים עליה מוקדם היא בדרך כלל קטנה.' },
+  ],
+};
+</script>
+  <script>
+// יום 7: אתגר הגמר. ההצעה, המשא ומתן והמבחן נמצאים ב-offer.js.
+// תוספת גלובלית ופנסיה: kolzchut.org.il/he/גמול_גלובלי_עבור_עבודה_בשעות_נוספות,_שבת_וחג
+COURSE.push({
+  mapTitle: 'אתגר הגמר',
+  chapter: 'פרק 7: אתגר הגמר',
+  goals: ['לפרק הצעת עבודה לחלקים', 'להשוות שתי עבודות לפי השכר לשעה', 'לבקש תנאים טובים יותר'],
+  slides: [
+    {
+      type: 'opener', icon: 'doc',
+      title: 'הצעת עבודה אחת, וכל מה שלמדתם',
+      say: 'פרק שביעי ואחרון. נועה קיבלה הצעת עבודה, ואתם עוזרים לה להחליט.',
+      intro: `מציעים לנועה ${money(OFFER.total)}, במקום ${money(NOA.gross)} שהיא מקבלת עכשיו. נשמע פשוט? בודקים את ההצעה בעזרת כל מה שלמדתם.`,
+      autoNext: true,
+      paper: {
+        title: 'הצעת עבודה',
+        rows: [
+          ['תפקיד', 'רכזת לקוחות בכירה'],
+          ['שכר כולל', money(OFFER.total)],
+          ['שכר בסיס', money(OFFER.base)],
+          ['תוספת גלובלית', money(OFFER.globalOvertime)],
+        ],
+        stamp: 'תשובה עד יום חמישי',
+      },
+    },
+    {
+      type: 'quiz', icon: 'coin',
+      title: 'מה בודקים קודם?',
+      say: 'מה הדבר הראשון שנועה צריכה לבדוק בהצעה?',
+      intro: `ההצעה גבוהה ב-${money(OFFER.total - NOA.gross)} ברוטו מהשכר של נועה. מה הדבר הראשון לבדוק?`,
+      answers: ['אם המשרד יפה', 'ממה מורכב הסכום', 'כמה מהר אפשר להתחיל'],
+      correct: 1,
+      why: `רק ${money(OFFER.base)} הם שכר בסיס, פחות מהבסיס שלה היום. השאר הוא תוספת קבועה על שעות נוספות.`,
+    },
+    {
+      type: 'info', icon: 'check',
+      title: 'חמש שאלות להצעה אחת',
+      intro: 'חמישה פרקים, וכל אחד נותן שאלה אחת. לחצו כדי לראות מה נועה גילתה.',
+      rows: [
+        ['פרק 1: מה הנטו?', 'גם על תוספת גלובלית משלמים מס, כמו על שכר רגיל. לכן ההפרש בנטו קטן מההפרש בברוטו.'],
+        ['פרק 2: מה כתוב, ומה רק נאמר?', `התוספת הגלובלית היא תשלום על שעות נוספות שנועה באמת תעבוד. ${money(OFFER.globalOvertime)} מספיקים בערך ל-${Math.floor(OFFER.globalOvertime / calculateOvertime(OFFER.base, 1, 0).total)} שעות, לפי ${percent(overtime.first)}. אם תעבוד יותר, מגיע לה הפרש.`],
+        ['פרק 3: מה משתנה בתקציב?', 'הדרך ארוכה יותר. נסיעות, ארוחות בחוץ וזמן הם חלק מהמחיר.'],
+        ['פרק 4: מה עם הפנסיה?', 'בדרך כלל ההפרשה לפנסיה היא משכר הבסיס, ולא מהתוספת הגלובלית, אלא אם הוסכם אחרת. בסיס נמוך יותר אומר פחות כסף לפנסיה.'],
+        ['פרק 6: מה אלמד שם?', 'תפקיד בכיר יותר ומנהלת טובה יכולים להצדיק גם הצעה לא מושלמת. זה חלק מההחלטה.'],
+      ],
+    },
+    {
+      type: 'offerCompare', icon: 'chart',
+      title: 'שתי העבודות, זו מול זו',
+      say: 'הזיזו את השעות הנוספות ואת זמן הנסיעה, וראו מה קורה לשכר לשעה.',
+      intro: 'הזיזו את השעות הנוספות ואת זמן הנסיעה, וראו כמה נועה מרוויחה על כל שעה, כולל הדרך.',
+      note: `הערכה לפי נתוני ${RATES.year}, עם ${OFFER.workdays} ימי עבודה בחודש. החישוב מניח שבעבודה הנוכחית אין שעות נוספות, ושבחדשה מפרישים לפנסיה רק מהבסיס.`,
+    },
+    {
+      type: 'simulation', icon: 'talk',
+      title: 'השיחה עם מאיה',
+      say: 'מאיה ממשאבי אנוש מתקשרת. אתם נועה. בחרו מה להגיד.',
+      intro: 'מאיה ממשאבי אנוש מתקשרת לשמוע תשובה. אתם נועה. אין כאן סוף אחד נכון.',
+      talk: OFFER_TALK,
+    },
+    {
+      type: 'mail', icon: 'check',
+      title: 'עשרה משפטים, נכון או לא?',
+      say: 'מבחן קצר על כל הקורס. עשרה משפטים, נכון או לא נכון.',
+      intro: 'מבחן קצר על כל הקורס. ניסיון אחד לכל משפט, והסבר אחרי כל תשובה.',
+      mail: FINAL_EXAM,
+    },
+    {
+      type: 'recap', icon: 'doc',
+      title: 'הדף האישי שלכם',
+      say: 'זה מה שבניתם בקורס. אפשר להדפיס, או לשמור כקובץ.',
+      intro: 'מה שבניתם בקורס, במקום אחד. המידע נמצא רק בדפדפן שלכם.',
+    },
+    {
+      type: 'info', icon: 'check',
+      title: 'סיכום',
+      say: 'כל הכבוד. עברתם את כל הקורס. שלושה דברים שכדאי לזכור.',
+      intro: 'עברתם את כל הקורס. שלושה דברים שכדאי לזכור:',
+      autoNext: true,
+      list: ['קוראים כל תלוש', 'חוסכים אוטומטית', 'מקדישים 10 דקות בשבוע'],
+      tip: 'המספרים בקורס משתנים בכל שנה. לפני החלטה גדולה, בודקים את המספר העדכני או שואלים איש מקצוע.',
+    },
+  ],
+});
+</script>
+
+  <script>
+// הופך את התוכן (content) למסכים בדף. כאן נקבע המבנה של כל סוג מסך.
+// הטקסטים נכנסים כ-HTML, ולכן מותר להשתמש בהם ב-<b>.
+
+const $ = id => document.getElementById(id);
+
+const ICONS = {
+  doc: 'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5',
+  coin: 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v10M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4',
+  talk: 'M4 5h16v11H10l-5 4v-4H4zM8 10h8',
+  chart: 'M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6',
+  clock: 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',
+  check: 'M12 3a9 9 0 100 18 9 9 0 000-18zM8 12l3 3 5-6',
+};
+
+// ----- חלקים קטנים שמהם בנויים המסכים -----
+
+// מחזיר עותק מעורבב של רשימה
+function shuffle(list) {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+// רווח קשיח לפני ₪, כדי שהסימן לא ירד לבד לשורה הבאה
+function keepShekel(html) {
+  return html.replaceAll(' ₪', '\u00a0₪');
+}
+
+function heading(title, icon) {
+  return `<h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[icon]}"/></svg>${title}</h2>`;
+}
+function tableRow([label, value]) {
+  return `<div>${label}<b>${value}</b></div>`;
+}
+function amountRow(label, id) {
+  return `<div class="k"><span>${label}</span><em id="${id}"></em></div>`;
+}
+// סליידר עם תווית. הערך הנוכחי נכתב לאלמנט ששמו id ועוד v
+function slider(id, label, min, max, step, value) {
+  return `<label for="${id}">${label}: <b id="${id}v"></b></label>
+    <input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}" dir="ltr">`;
+}
+function donutChart({ net, pension, tax, insurance }) {
+  const parts = [
+    ['נטו', net, 'var(--c1)'],
+    ['פנסיה', pension, 'var(--c2)'],
+    ['מס הכנסה', tax, 'var(--c3)'],
+    ['ביטוח', insurance, 'var(--c4)'],
+  ];
+  const sum = parts.reduce((total, [, value]) => total + value, 0);
+  let end = 0;
+  const slices = parts.map(([, value, color]) => {
+    const start = end;
+    end += value / sum * 100;
+    return `${color} ${start}% ${end}%`;
+  });
+  const legend = parts.map(([name, value, color]) =>
+    `<span style="--d:${color}">${name} ${Math.round(value / sum * 100)}%</span>`);
+  return `<i style="background:conic-gradient(${slices.join()})"></i><div>${legend.join('')}</div>`;
+}
+
+// ----- סוגי המסכים: לכל type בקובצי התוכן יש כאן פונקציה -----
+
+const SLIDE_TYPES = {
+  // מסך הסבר. כל השדות אופציונליים
+  info(s) {
+    return (s.donut ? `<div class="donut">${donutChart(s.donut)}</div>` : '')
+      + (s.table ? `<div class="ex">${s.table.map(tableRow).join('')}</div>` : '')
+      + (s.rows || []).map(([title, text]) =>
+        `<button class="row" aria-expanded="false">${title}<span>${text}</span></button>`).join('')
+      + (s.details || []).map(([title, text]) =>
+        `<details class="more"><summary>${title}</summary><p>${text}</p></details>`).join('')
+      + (s.list ? `<ul class="list">${s.list.map(x => `<li>${x}</li>`).join('')}</ul>` : '');
+  },
+
+  // הציור בדף הכניסה לפרק: אובייקט תלת-ממדי על הבמה. paper = מסמך, cards = כרטיסים, columns = עמודות, phone = טלפון
+  opener(s) {
+    if (s.phone) {
+      return `<div class="stage"><div class="podium"></div><div class="phone"><div class="screen"><small>${s.phone.title}</small>
+        <div class="screen-rows">${s.phone.rows.map(tableRow).join('')}</div>
+        <div class="screen-net"><span>${s.phone.label}</span><b>${s.phone.value}</b></div></div></div></div>`;
+    }
+    if (s.columns) {
+      return `<div class="stage"><div class="podium"></div><div class="columns">${s.columns.map(([name, when, height]) =>
+        `<div class="column"><b>${when}</b><i style="height:${height * 1.75}px"></i><span>${name}</span></div>`).join('')}</div></div>`;
+    }
+    if (s.cards) {
+      return `<div class="stage"><div class="podium"></div><div class="cards">${s.cards.map(([name, amount]) =>
+        `<div class="card"><span>${name}</span><b>${amount}</b></div>`).join('')}</div></div>`;
+    }
+    return `<div class="stage"><div class="podium"></div>
+      <div class="paper"><strong>${s.paper.title}</strong>
+        <div class="screen-rows">${s.paper.rows.map(tableRow).join('')}</div>
+        <span class="stamp">${s.paper.stamp}</span></div></div>`;
+  },
+
+  quiz(s) {
+    // הסדר מתערבב בכל טעינה. data-answer זוכר את המספר המקורי של התשובה
+    return shuffle(s.answers.map((x, i) => `<button class="ans" data-answer="${i}">${x}</button>`)).join('')
+      + '<p class="fb" aria-live="polite"></p>';
+  },
+
+  checklist(s) {
+    return s.items.map(({ id, text }) =>
+      `<label class="chk"><input type="checkbox" id="${id}">${text}</label>`).join('');
+  },
+
+  sorting(s) {
+    return `<div id="item" aria-live="polite">${s.items[0].text}</div>
+      <div class="two">${s.buttons.map(x => `<button>${x}</button>`).join('')}</div>
+      <p class="fb" aria-live="polite"></p>`;
+  },
+
+  taxBrackets() {
+    let from = 0;
+    const rows = RATES.taxBrackets.map(({ upTo, rate }) => {
+      const last = upTo === Infinity;
+      const label = last ? `מעל ${money(from)}` : from ? `${num(from + 1)} עד ${money(upTo)}` : `עד ${money(upTo)}`;
+      from = upTo;
+      return tableRow([label, percent(rate) + (last ? ' ומעלה' : '')])
+        + `<p class="meter" aria-hidden="true"><u style="width:${rate * 200}%"></u></p>`;
+    });
+    return `<div class="ex">${rows.join('')}</div>`;
+  },
+
+  pensionCalculator() {
+    const p = RATES.pension;
+    return `<div class="sum pn"><label for="gr">ברוטו</label><output id="grv"></output>
+      <input id="gr" type="range" min="5000" max="12000" step="500" value="9000" dir="ltr"></div>`
+      + amountRow(`מהשכר שלכם, ${percent(p.employee)}`, 'p0')
+      + amountRow(`המעסיק לפנסיה, ${percent(p.employer)}`, 'p1')
+      + amountRow(`המעסיק לפיצויים, ${percent(p.severance)}`, 'p2')
+      + amountRow('<b>סך החיסכון בחודש</b>', 'p3');
+  },
+
+  netCalculator(s) {
+    const { woman, man } = RATES.basePoints;
+    return `<div class="sum"><label for="cg">ברוטו</label><output id="cgv"></output>
+      <input id="cg" type="range" min="6500" max="20000" step="250" value="9000" dir="ltr">
+      <label for="sx">נקודות בסיס </label><select id="sx"><option value="${woman}">אישה (${woman})</option><option value="${man}">גבר (${man})</option></select></div>
+      <div class="donut" id="net-donut"></div>
+      <div class="ex">${[['פנסיה', 'x0'], ['מס הכנסה', 'x1'], ['ביטוח לאומי ובריאות', 'x2'], ['נטו משוער', 'x3']]
+        .map(([label, id]) => tableRow([label, `<span id="${id}"></span>`])).join('')}</div>
+      <p>${s.note}</p>`;
+  },
+
+  overtimeCalculator(s) {
+    const { first, next } = RATES.overtime;
+    return `<div class="sum"><span>תוספת לברוטו</span><output id="ot"></output>
+      ${slider('og', 'שכר חודשי', 6500, 20000, 250, NOA.gross)}
+      ${slider('oh1', `שעות ב-${percent(first)}`, 0, 30, 1, 8)}
+      ${slider('oh2', `שעות ב-${percent(next)}`, 0, 30, 1, 0)}</div>`
+      + amountRow('שכר לשעה רגילה', 'ot0')
+      + amountRow(`שעות ב-${percent(first)}`, 'ot1')
+      + amountRow(`שעות ב-${percent(next)}`, 'ot2')
+      + `<p class="after-k">${s.note}</p>`;
+  },
+
+  yearlyCalculator(s) {
+    return `<div class="sum"><span>לשים בצד בכל חודש</span><output id="ym"></output>
+      ${s.items.map(x => slider(x.id, x.name, 0, x.max, 100, x.start)).join('')}</div>`
+      + amountRow('סך הכול בשנה', 'yt')
+      + `<p class="after-k">${s.note}</p>`;
+  },
+
+  // שני התרגולים הבאים מופעלים ב-savings.js
+  cushionCalculator(s) {
+    return `<div class="sum"><span>היעד המלא יושג בעוד</span><output id="ct"></output>
+      ${slider('ce', 'הוצאות הכרחיות בחודש', 2000, 12000, 100, 5500)}
+      ${slider('cm', 'גודל הקרן', 1, 6, 1, 3)}
+      ${slider('cs', 'חיסכון בחודש', 100, 4000, 50, 700)}</div>`
+      + amountRow('סכום היעד', 'cg0')
+      + amountRow('החודש הראשון יכוסה בעוד', 'cg1')
+      + `<p class="after-k">${s.note}</p>`;
+  },
+
+  growth(s) {
+    const { max, selected } = RATES.pensionFees;
+    return `<div class="guess"><p>לנועה נכנסים ${money(s.monthly)} בחודש לפנסיה, במשך 40 שנה. קרן אחת גובה ${percent(max.deposit)} מההפקדה ו-${percent(max.balance)} מהצבירה. השנייה גובה ${percent(selected.deposit)} ו-${percent(selected.balance)}. מה יהיה ההפרש בסוף?</p>
+      <div class="sum">${slider('fg', 'הניחוש שלי', 0, 600000, 10000, 50000)}</div>
+      <button class="reveal main-button">בודקים</button></div>
+      <div class="growth-result" tabindex="-1" hidden>
+        <p class="verdict tip"></p>
+        <div class="sum"><span class="gap-label"></span><output id="fgap"></output>
+          <div class="plot" dir="ltr"></div>
+          ${slider('fx', 'שנה', 0, 40, 1, 40)}
+          <div class="k"><span><i class="theirs"></i>קרן נבחרת</span><em id="fv0"></em></div>
+          <div class="k"><span><i class="mine"></i>דמי הניהול שלכם</span><em id="fv1"></em></div></div>
+        <h3>עכשיו עם המספרים שלכם</h3>
+        <div class="sum">
+          ${slider('fd', 'דמי ניהול מהפקדה', 0, max.deposit * 100, 0.1, max.deposit * 100)}
+          ${slider('fb', 'דמי ניהול מהצבירה', 0, max.balance * 100, 0.01, max.balance * 100)}
+          ${slider('fy', 'שנים עד הפרישה', 5, 45, 1, 40)}
+          ${slider('fm', 'הפקדה בחודש', 300, 5000, 5, Math.round(s.monthly))}
+          ${slider('fr', 'תשואה שנתית להמחשה', 0, 7, 0.5, 4)}</div>
+        <details class="more"><summary>הנתונים בטבלה</summary><div class="growth-table"></div></details>
+        <p>${s.note}</p></div>`;
+  },
+
+  // שלושת התרגולים הבאים מופעלים ב-routine.js
+  mail() {
+    return '<div class="mail-play"></div>';
+  },
+
+  subscriptions(s) {
+    return `<div class="sum"><span>חיסכון בשנה</span><output id="sub-save"></output><span>נשאר לשלם בחודש: <b id="sub-left"></b></span></div>`
+      + s.items.map(x => `<label class="chk sub"><input type="checkbox" id="${x.id}" checked><span>${x.name}<small>${x.used}</small></span><b>${money(x.price)}</b></label>`).join('')
+      + s.details.map(([title, text]) => `<details class="more"><summary>${title}</summary><p>${text}</p></details>`).join('');
+  },
+
+  routine(s) {
+    return `<div class="when"><label class="field" for="rday">יום<select id="rday">${DAYS.map((d, i) => `<option value="${i}">${d}</option>`).join('')}</select></label>
+        <label class="field" for="rtime">שעה<input id="rtime" type="time" value="20:00"></label></div>`
+      + s.tasks.map(t => `<label class="chk sub"><input type="checkbox" id="${t.id}"${t.on ? ' checked' : ''}><span>${t.text}</span><b>${t.minutes} דק'</b></label>`).join('')
+      + `<div class="sum"><span>השגרה שלכם</span><output id="rt"></output><p class="routine-text"></p><p class="routine-hint"></p></div>
+      <button class="main-button to-calendar">להוסיף ליומן</button>
+      <p class="after-k">יורד קובץ קטן שאפשר לפתוח ביומן של הטלפון או המחשב. לא נפתח? קבעו ביומן תזכורת שחוזרת בכל שבוע.</p>`;
+  },
+
+  // שני הבאים מופעלים ב-final.js
+  offerCompare(s) {
+    return `<div class="sum"><span>נטו לכל שעה, בהצעה החדשה</span><output id="orate"></output><p class="offer-line"></p>
+        ${slider('oo', 'שעות נוספות בחודש', 0, 45, 1, OFFER.overtimeHours)}
+        ${slider('oc', 'נסיעה לכל כיוון', 10, 90, 5, OFFER.commuteNew)}</div>
+      <p class="offer-hint tip" aria-live="polite"></p>
+      <div class="ex plain offer-table"></div><p>${s.note}</p>`;
+  },
+
+  recap() {
+    return '<div class="recap"></div><button class="main-button print">להדפיס או לשמור כ-PDF</button>';
+  },
+
+  // התרגול עצמו מופעל ב-month.js
+  month({ month, net }) {
+    return `<div class="month-plan" tabindex="-1">
+      <div class="ex plain">${tableRow(['נכנס', money(net)])}${month.fixed.map(([name, amount]) => tableRow([name, minus(amount)])).join('')}</div>
+      <div class="sum"><div class="month-left"><span></span><output></output></div>
+        ${month.pockets.map(p => slider('m-' + p.id, p.name, p.min, p.max, 50, p.start)).join('')}</div>
+      <p class="month-hint"></p>
+      <button class="month-start main-button">מתחילים את החודש</button></div>
+      <div class="month-play"></div>`;
+  },
+
+  // בונה משפט ממה שנכתב בשדות
+  pitch(s) {
+    return s.fields.map(({ id, label, example }) =>
+      `<label class="field" for="${id}">${label}<input id="${id}" type="text" placeholder="${example}" autocomplete="off"></label>`).join('')
+      + '<small class="ch">' + (s.resultLabel || 'המשפט שלכם') + '</small><blockquote class="pitch" aria-live="polite"></blockquote>';
+  },
+
+  // השיחה עצמה מצוירת ב-simulation.js
+  simulation() {
+    return '<div class="talk"></div>';
+  },
+
+  budgetCalculator(s) {
+    return `<div class="sum"><label for="net">נטו חודשי</label><output id="out"></output>
+      <input id="net" type="range" min="4000" max="20000" step="500" value="8000" dir="ltr"></div>
+      <div class="split"><b style="flex:50;background:var(--c1)"></b><b style="flex:30;background:var(--c2)"></b><b style="flex:20;background:var(--c3)"></b></div>`
+      + amountRow('<i style="background:var(--c1)"></i>הוצאות הכרחיות', 'v0')
+      + amountRow('<i style="background:var(--c2)"></i>כיף ורצונות', 'v1')
+      + amountRow('<i style="background:var(--c3)"></i>חיסכון', 'v2')
+      + `<p class="after-k">${s.note}</p>`;
+  },
+};
+
+// ----- בניית כל הקורס -----
+
+// מידע על כל מסך: האלמנט בדף, הקריינות, והאם הקריינות ממשיכה לבד למסך הבא
+const slides = [];
+
+// chapter: מספר הפרק שהמסך שייך אליו. 0 = מחוץ לפרקים (הפתיחה ורשימת הפרקים)
+function addSlide(key, chapter, html, say, autoNext, data) {
+  const el = document.createElement('section');
+  el.className = 'slide';
+  el.dataset.key = key;
+  el.innerHTML = `<div class="in">${keepShekel(html)}</div>`;
+  $('deck').append(el);
+  slides.push({ el, chapter, say: [].concat(say), autoNext: !!autoNext, data });
+}
+
+const goalsList = day => `<ul class="list">${day.goals.map(x => `<li>${x}</li>`).join('')}</ul>`;
+
+// רשימת הפרקים. שורת המצב (small.status) מתמלאת ב-app.js
+function chaptersPage() {
+  return heading('הפרקים', 'chart')
+    + '<p>כל פרק עומד בפני עצמו. מומלץ ללכת לפי הסדר, פרק אחד ביום.</p>'
+    + COURSE.map((day, i) => `<button class="day" data-day="${i + 1}"><b>${i + 1}</b>
+      <span><strong>${day.mapTitle}</strong>${day.slides[0].title}<small class="status"></small></span></button>`).join('');
+}
+
+// דף הכניסה לפרק: המסך הראשון בכל קובץ day, מסוג opener
+function entryPage(day, chapter, s) {
+  const screens = day.slides.slice(1).map((x, i) =>
+    `<button class="jump" data-go="${chapter}-${i + 2}">${x.title}</button>`).join('');
+  return `<p class="ch">פרק ${chapter} מתוך ${COURSE.length}</p>`
+    + heading(day.mapTitle, s.icon)
+    + `<p>${s.intro}</p>`
+    + SLIDE_TYPES.opener(s)
+    + '<h3>מה תלמדו בפרק</h3>' + goalsList(day)
+    + `<details class="more"><summary>כל המסכים בפרק</summary>${screens}</details>`;
+}
+
+// דף הסיום של פרק. המשימות נספרות ב-app.js
+function endPage(day, chapter) {
+  return `<p class="ch">${day.chapter}</p>`
+    + heading(`סיימתם את פרק ${chapter}`, 'check')
+    + '<p>מה למדתם:</p>' + goalsList(day)
+    + '<p class="tasks-done"></p>'
+    + `<p class="tip"><b>בפרק הבא:</b> ${day.next}</p>`;
+}
+
+function contentPage(day, s) {
+  return (s.hideChapter ? '' : `<p class="ch">${day.chapter}</p>`)
+    + heading(s.title, s.icon)
+    + (s.quote ? `<blockquote>${s.quote}</blockquote>` : '')
+    + (s.intro ? `<p>${s.intro}</p>` : '')
+    + SLIDE_TYPES[s.type](s)
+    + (s.tip ? `<p class="tip">${s.tip}</p>` : '');
+}
+
+function renderCourse() {
+  slides.push({
+    el: document.querySelector('.slide'),
+    chapter: 0,
+    say: ['ברוכים הבאים לקורס המשכורת הראשונה.', 'נלמד לקרוא תלוש, לבנות תקציב וליצור שגרה קצרה.'],
+    autoNext: true,
+  });
+  const noaNet = calculateNet(NOA.gross, NOA.points);
+  $('cover-net').textContent = money(noaNet.net);
+  $('cover-rows').innerHTML = [
+    ['ברוטו', money(noaNet.gross)],
+    ['פנסיה', minus(noaNet.pension)],
+    ['מס הכנסה', minus(noaNet.tax)],
+    ['ביטוח לאומי ובריאות', minus(noaNet.insurance)],
+  ].map(tableRow).join('');
+
+  addSlide('map', 0, chaptersPage(), 'רשימת הפרקים. שבעה פרקים. בחרו פרק כדי להיכנס אליו.');
+
+  COURSE.forEach((day, d) => {
+    const chapter = d + 1;
+    day.slides.forEach((s, i) => {
+      const html = s.type === 'opener' ? entryPage(day, chapter, s) : contentPage(day, s);
+      addSlide(`${chapter}-${i + 1}`, chapter, html, s.say || s.title, s.autoNext, s);
+      slides.at(-1).el.dataset.type = s.type;
+      if (s.type === 'sorting') slides.at(-1).el.firstChild.classList.add('game');
+    });
+    // הפרק האחרון מסתיים במסך הסיכום של הקורס, ולכן אין לו next
+    if (day.next) addSlide(`${chapter}-end`, chapter, endPage(day, chapter), `סיימתם את פרק ${chapter}. כל הכבוד.`);
+  });
+}
+</script>
+  <script>
+// מפעיל שיחה מסתעפת. התוכן נמצא ב-content: salary-talk.js, situations.js, offer.js.
+// path הוא רשימת הבחירות עד עכשיו. "צעד אחורה" פשוט מוחק את האחרונה ומצייר מחדש.
+
+function setupSimulation(el, talk) {
+  const box = el.querySelector('.talk');
+  let path = [];
+  // מערבבים פעם אחת, כדי שהסדר יישאר זהה כשחוזרים אחורה
+  Object.values(talk.nodes).forEach(n => { if (n.options) n.options = shuffle(n.options); });
+
+  function draw(moveFocus) {
+    const parts = [];
+    let node = talk.nodes[talk.start];
+    parts.push(speech(node));
+    for (const option of path) {
+      parts.push(`<p class="say me"><small>${talk.me}</small>${option.text}</p>`);
+      node = talk.nodes[option.next];
+      parts.push(speech(node));
+    }
+    parts.push(node.end ? ending(node) : node.options.map(o => `<button class="ans">${o.text}</button>`).join(''));
+    if (path.length) {
+      parts.push('<div class="two"><button class="back">צעד אחורה</button><button class="restart">מההתחלה</button></div>');
+    }
+    box.innerHTML = keepShekel(parts.join(''));
+
+    box.querySelectorAll('.ans').forEach((button, i) => button.onclick = () => {
+      path.push(node.options[i]);
+      draw(true);
+    });
+    if (path.length) {
+      box.querySelector('.back').onclick = () => { path.pop(); draw(true); };
+      box.querySelector('.restart').onclick = () => { path = []; draw(true); };
+    }
+    if (moveFocus) showLatest();
+  }
+
+  // גולל לתגובה האחרונה, ומעביר אליה פוקוס כדי שקורא מסך יקריא אותה
+  function showLatest() {
+    const bubbles = box.querySelectorAll('.say');
+    const last = bubbles[bubbles.length - 1];
+    last.tabIndex = -1;
+    last.focus({ preventScroll: true });
+    const mine = path.length ? bubbles[bubbles.length - 2] : last;
+    const top = mine.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - 12;
+    el.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  function speech(node) {
+    return node.scene
+      ? `<p class="say scene">${node.scene}</p>`
+      : `<p class="say"><small>${talk.other}</small>${node.manager}</p>`;
+  }
+
+  function ending(node) {
+    const review = path.map(o =>
+      `<li class="${o.good ? 'strong' : ''}"><b>${o.good ? 'בחירה חזקה' : 'אפשר לחזק'}</b>"${o.text}"<span>${o.note}</span></li>`);
+    return `<div class="ending"><small>איך זה נגמר</small><h3>${node.title}</h3><p>${node.result}</p></div>
+      <ol class="review">${review.join('')}</ol>`;
+  }
+
+  draw(false);
+}
+</script>
+  <script>
+// התרגול של יום 3. התוכן נמצא ב-content/month.js.
+
+// מחשב את מצב הקופות אחרי רשימת בחירות. לא נוגע במסך.
+// plan: כמה הוקצה לכל קופה.  choices: מספר האפשרות שנבחרה בכל אירוע.
+function playMonth(month, plan, choices) {
+  const state = { pockets: { ...plan }, overdraft: 0, monthly: 0, later: 0, steps: [] };
+
+  // משלם מהקופה, ואם היא לא מספיקה עובר לבאות. מה שלא כוסה הופך למינוס
+  function pay(amount, from) {
+    const order = [from, ...['fun', 'cushion', 'savings', 'food'].filter(id => id !== from)];
+    const borrowed = [];
+    for (const id of order) {
+      const part = Math.min(amount, state.pockets[id]);
+      state.pockets[id] -= part;
+      amount -= part;
+      if (part > 0 && id !== from) borrowed.push({ id, amount: part });
+    }
+    state.overdraft += amount;
+    if (amount > 0) borrowed.push({ id: 'overdraft', amount });
+    return borrowed;
+  }
+
+  choices.forEach((choice, i) => {
+    const event = month.events[i];
+    const option = event.options[choice];
+    const borrowed = [];
+    for (const [id, amount] of Object.entries(event.before || {})) borrowed.push(...pay(amount, id));
+    borrowed.push(...pay(option.cost, option.from));
+    state.monthly += option.monthly || 0;
+    state.later += option.later || 0;
+    state.steps.push({ event, option, borrowed });
+  });
+  return state;
+}
+
+// בוחר את הסיום לפי מצב הקופות
+function monthEnding(state, plan) {
+  if (state.overdraft > 0) return ['נגמר במינוס', `חסרו ${money(state.overdraft)}. הם יירדו מהמשכורת הבאה עוד לפני שהחודש התחיל.`];
+  if (state.pockets.savings < plan.savings) return ['ההפתעות ירדו מהחיסכון', `תכננתם לחסוך ${money(plan.savings)}, ונשארו ${money(state.pockets.savings)}. קופת הפתעות גדולה יותר הייתה שומרת עליו.`];
+  if (plan.savings === 0) return ['סגרתם את החודש, בלי חיסכון', 'לא נכנסתם למינוס, אבל גם לא התקרבתם לשום מטרה. נסו להקצות סכום קטן לחיסכון כבר בהתחלה.'];
+  return ['התוכנית עבדה', `היו הפתעות, ובכל זאת נחסכו ${money(plan.savings)}. זה מה שתקציב אמור לעשות.`];
+}
+
+function setupMonth(el, month, net) {
+  const box = el.querySelector('.month-play');
+  const planner = el.querySelector('.month-plan');
+  const startButton = el.querySelector('.month-start');
+  const available = Math.round(net) - month.fixed.reduce((sum, [, amount]) => sum + amount, 0);
+  const names = Object.fromEntries(month.pockets.map(p => [p.id, p.name]));
+  let plan = {};
+  let choices = [];
+
+  function updatePlan() {
+    plan = Object.fromEntries(month.pockets.map(p => [p.id, +$('m-' + p.id).value]));
+    month.pockets.forEach(p => $('m-' + p.id + 'v').textContent = money(plan[p.id]));
+    const left = available - Object.values(plan).reduce((a, b) => a + b, 0);
+    const over = left < 0;
+    el.querySelector('.month-left output').textContent = money(Math.abs(left));
+    el.querySelector('.month-left span').textContent = over ? 'חילקתם יותר ממה שיש' : 'עוד לא חולק';
+    el.querySelector('.month-left').classList.toggle('over', over);
+    el.querySelector('.month-hint').textContent = over ? 'הקטינו אחת מהקופות כדי להתחיל.'
+      : left > 0 ? 'מה שלא תחלקו יעבור לקופת הכיף. כסף שלא קבעתם לו מטרה נוטה להתבזבז.' : 'חילקתם הכול. אפשר להתחיל.';
+    startButton.disabled = over;
+    plan.fun += Math.max(0, left);
+  }
+
+  function draw() {
+    const state = playMonth(month, plan, choices);
+    const event = month.events[choices.length];
+    const last = state.steps.at(-1);
+    planner.hidden = true;
+
+    box.innerHTML = keepShekel(`
+      <div class="pockets">${month.pockets.map(p =>
+        `<div class="${state.pockets[p.id] === 0 ? 'empty' : ''}"><span>${p.name}</span><b>${num(state.pockets[p.id])}</b></div>`).join('')}</div>
+      <div class="month-now" tabindex="-1">
+        ${last ? `<p class="tip">${describe(last)}</p>` : ''}
+        ${event ? `<p class="ch">${event.when}, אירוע ${choices.length + 1} מתוך ${month.events.length}</p><p class="say scene">${event.text}</p>` : ''}
+      </div>
+      ${event ? event.options.map(o => `<button class="ans pay"><span>${o.text}</span><b>${o.cost ? money(o.cost) : 'בלי עלות'}</b></button>`).join('') : ending(state)}
+      <div class="two"><button class="back">${choices.length ? 'צעד אחורה' : 'חזרה לתכנון'}</button>${choices.length ? '<button class="replan">תכנון מחדש</button>' : ''}</div>`);
+
+    box.querySelectorAll('.ans').forEach((button, i) => button.onclick = () => { choices.push(i); draw(); });
+    box.querySelector('.back').onclick = () => {
+      if (!choices.length) return showPlan();
+      choices.pop();
+      draw();
+    };
+    box.querySelector('.replan')?.addEventListener('click', showPlan);
+    show(box.querySelector('.month-now'));
+  }
+
+  // מה קרה בבחירה האחרונה, ומאיפה הגיע הכסף אם הקופה לא הספיקה
+  function describe({ option, borrowed }) {
+    const totals = {};
+    borrowed.forEach(b => totals[b.id] = (totals[b.id] || 0) + b.amount);
+    const parts = Object.entries(totals).map(([id, amount]) =>
+      id === 'overdraft' ? `${money(amount)} נכנסו למינוס` : `${money(amount)} נלקחו מקופת "${names[id]}"`);
+    return option.note + (parts.length ? ` <b>הקופה לא הספיקה: ${parts.join(', ')}.</b>` : '');
+  }
+
+  function ending(state) {
+    const [title, text] = monthEnding(state, plan);
+    const waiting = [];
+    if (state.monthly) waiting.push(['חיובים חדשים בכל חודש', money(state.monthly)]);
+    if (state.later) waiting.push(['הוצאה שנדחתה', money(state.later)]);
+    return `<div class="ending"><small>איך החודש נגמר</small><h3>${title}</h3><p>${text}</p></div>
+      ${waiting.length ? `<p class="ch">מה מחכה בחודש הבא</p><div class="ex plain">${waiting.map(tableRow).join('')}</div>` : ''}
+      ${plan.cushion === 0 ? '<p>לא הקציתם כלום להפתעות. נסו שוב עם קופה כזאת, וראו מה משתנה.</p>' : ''}`;
+  }
+
+  function showPlan() {
+    choices = [];
+    box.innerHTML = '';
+    planner.hidden = false;
+    show(planner);
+  }
+
+  function show(target) {
+    target.focus({ preventScroll: true });
+    const top = box.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - 12;
+    el.scrollTo({ top: target === planner ? 0 : top, behavior: 'smooth' });
+  }
+
+  planner.oninput = updatePlan;
+  startButton.onclick = draw;
+  updatePlan();
+}
+</script>
+  <script>
+// התרגולים של יום 4: קרן חירום, ודמי ניהול לאורך השנים.
+
+function setupCushion(el) {
+  const update = () => {
+    const [expenses, months, monthly] = ['ce', 'cm', 'cs'].map(id => +$(id).value);
+    const target = expenses * months;
+    const time = Math.ceil(target / monthly);
+    $('cev').textContent = money(expenses);
+    $('cmv').textContent = months === 1 ? 'חודש אחד' : months + ' חודשים';
+    $('csv').textContent = money(monthly);
+    $('ct').textContent = duration(time);
+    $('cg0').textContent = money(target);
+    $('cg1').textContent = duration(Math.ceil(expenses / monthly));
+  };
+  el.oninput = update;
+  update();
+}
+
+// 27 -> "שנתיים ו-3 חודשים"
+function duration(months) {
+  const y = Math.floor(months / 12);
+  const m = months % 12;
+  const years = y === 1 ? 'שנה' : y === 2 ? 'שנתיים' : y + (y > 10 ? ' שנה' : ' שנים');
+  const rest = m === 1 ? 'חודש' : m === 2 ? 'חודשיים' : m + ' חודשים';
+  if (!y) return rest;
+  if (!m) return years;
+  return `${years} ו${m > 2 ? '-' : ''}${rest}`;
+}
+
+const roundTo = (n, step) => Math.round(n / step) * step;
+
+function setupGrowth(el) {
+  const result = el.querySelector('.growth-result');
+  const plot = el.querySelector('.plot');
+  const selected = RATES.pensionFees.selected;
+  const W = 340, H = 200, PAD = { left: 8, right: 12, top: 26, bottom: 24 };
+  let mine = [], theirs = [], year = 0;
+
+  const x = i => PAD.left + i / (mine.length - 1) * (W - PAD.left - PAD.right);
+  const y = v => H - PAD.bottom - v / Math.max(theirs.at(-1), mine.at(-1)) * (H - PAD.top - PAD.bottom);
+  const line = data => data.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+
+  function update() {
+    const [deposit, balance, years, monthly, annual] = ['fd', 'fb', 'fy', 'fm', 'fr'].map(id => +$(id).value);
+    const base = { monthly, years, annual: annual / 100 };
+    mine = projectSavings({ ...base, depositFee: deposit / 100, balanceFee: balance / 100 });
+    theirs = projectSavings({ ...base, depositFee: selected.deposit, balanceFee: selected.balance });
+    $('fdv').textContent = deposit + '%';
+    $('fbv').textContent = balance + '%';
+    $('fyv').textContent = years;
+    $('fmv').textContent = money(monthly);
+    $('frv').textContent = annual + '%';
+
+    const gap = theirs.at(-1) - mine.at(-1);
+    $('fgap').textContent = money(roundTo(Math.abs(gap), 1000));
+    el.querySelector('.gap-label').textContent = Math.abs(gap) < 500 ? `אין הבדל אחרי ${duration(years * 12)}`
+      : gap > 0 ? `פחות אצלכם אחרי ${duration(years * 12)}` : `יותר אצלכם אחרי ${duration(years * 12)}`;
+    year = years;
+    $('fx').max = years;
+    $('fx').value = years;
+    draw();
+    drawTable();
+  }
+
+  function draw() {
+    const ticks = [0, 0.5, 1].map(p => Math.round(p * (mine.length - 1)));
+    plot.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="שני קווים: הצבירה בדמי הניהול שלכם, ובקרן נבחרת. הנתונים מופיעים בטבלה למטה.">
+      <path class="axis" d="M${PAD.left} ${H - PAD.bottom}H${W - PAD.right}"/>
+      ${ticks.map((t, i) => `<text x="${x(t)}" y="${H - 6}" text-anchor="${['start', 'middle', 'end'][i]}">${t ? 'שנה ' + t : 'היום'}</text>`).join('')}
+      <path class="axis" d="M${x(year)} ${PAD.top - 8}V${H - PAD.bottom}"/>
+      <path class="line theirs" d="${line(theirs)}"/><path class="line mine" d="${line(mine)}"/>
+      <circle class="theirs" cx="${x(year)}" cy="${y(theirs[year])}" r="4.5"/><circle class="mine" cx="${x(year)}" cy="${y(mine[year])}" r="4.5"/>
+    </svg>`;
+    $('fxv').textContent = year;
+    $('fv0').textContent = money(roundTo(theirs[year], 1000));
+    $('fv1').textContent = money(roundTo(mine[year], 1000));
+  }
+
+  function drawTable() {
+    const rows = [];
+    for (let i = 5; i < mine.length; i += 5) rows.push(i);
+    el.querySelector('.growth-table').innerHTML = keepShekel(`<table><tr><th>שנה</th><th>קרן נבחרת</th><th>אצלכם</th></tr>${rows.map(i =>
+      `<tr><td>${i}</td><td>${money(roundTo(theirs[i], 1000))}</td><td>${money(roundTo(mine[i], 1000))}</td></tr>`).join('')}</table>`);
+  }
+
+  // הצבעה עם עכבר על הגרף בוחרת שנה. במגע ובמקלדת משתמשים בסליידר
+  plot.onpointermove = e => {
+    if (e.pointerType !== 'mouse') return;
+    const box = plot.getBoundingClientRect();
+    const position = ((e.clientX - box.left) / box.width * W - PAD.left) / (W - PAD.left - PAD.right);
+    year = Math.max(0, Math.min(mine.length - 1, Math.round(position * (mine.length - 1))));
+    $('fx').value = year;
+    draw();
+  };
+
+  const showGuess = () => $('fgv').textContent = money(+$('fg').value);
+  $('fg').oninput = showGuess;
+  showGuess();
+
+  el.querySelector('.reveal').onclick = () => {
+    const guess = +$('fg').value;
+    result.hidden = false;
+    el.querySelector('.guess').hidden = true;
+    update();
+    const start = theirs.at(-1) - mine.at(-1);
+    const verdict = Math.abs(guess - start) < start * 0.15 ? 'קרוב מאוד.' : guess < start ? 'ההפרש גדול יותר ממה שניחשתם.' : 'ההפרש קטן יותר ממה שניחשתם.';
+    el.querySelector('.verdict').textContent = `ניחשתם ${money(guess)}. ${verdict}`;
+    result.focus({ preventScroll: true });
+    el.scrollTo({ top: result.offsetTop - el.offsetTop - 12, behavior: 'smooth' });
+  };
+  ['fd', 'fb', 'fy', 'fm', 'fr'].forEach(id => $(id).oninput = update);
+  $('fx').oninput = () => { year = +$('fx').value; draw(); };
+}
+</script>
+  <script>
+// התרגולים של יום 5: ערימת הדואר, המנויים והשגרה השבועית.
+
+// משמש גם את ערימת הדואר וגם את מבחן הסיום
+function setupMail(el, { actions, items, better, next: nextLabel, titles, closing, scamNote }) {
+  const box = el.querySelector('.mail-play');
+  let order = shuffle(items);
+  let answers = [];       // מה נבחר לכל הודעה, לפי הסדר
+  let showing = false;    // האם מוצג עכשיו ההסבר להודעה האחרונה
+
+  function draw(moveFocus = true) {
+    const i = showing ? answers.length - 1 : answers.length;
+    box.innerHTML = keepShekel(i < order.length ? letter(order[i], i) : summary());
+
+    box.querySelectorAll('[data-action]').forEach(b => b.onclick = () => {
+      answers.push(b.dataset.action);
+      showing = true;
+      draw();
+    });
+    const next = box.querySelector('.next-letter');
+    if (next) next.onclick = () => { showing = false; draw(); };
+    const again = box.querySelector('.again');
+    if (again) again.onclick = () => { order = shuffle(items); answers = []; draw(); };
+    if (moveFocus) {
+      box.querySelector('[tabindex]').focus({ preventScroll: true });
+      const top = box.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - 12;
+      el.scrollTo({ top, behavior: 'smooth' });
+    }
+  }
+
+  function letter(item, i) {
+    const left = order.length - i;
+    const right = showing && answers[i] === item.answer;
+    return `<div class="pile" data-left="${Math.min(3, left)}"><div class="letter" tabindex="-1">
+        <small><bdi>${item.kind}</bdi> · ${i + 1} מתוך ${order.length}</small><strong>${item.from}</strong><p>${item.text}</p></div></div>
+      ${showing
+        ? `<p class="tip"><b>${right ? 'נכון.' : `${better} ${actions[item.answer]}.`}</b> ${item.why}</p>
+           <button class="main-button next-letter">${left > 1 ? nextLabel : 'לסיכום'}</button>`
+        : `<div class="three">${Object.entries(actions).map(([id, name]) => `<button data-action="${id}">${name}</button>`).join('')}</div>`}`;
+  }
+
+  function summary() {
+    const missed = order.filter((item, i) => answers[i] !== item.answer);
+    const scams = missed.filter(item => item.scam);
+    const title = titles[missed.length === 0 ? 0 : missed.length <= 3 ? 1 : 2];
+    return `<div class="ending" tabindex="-1"><small>${order.length - missed.length} מתוך ${order.length}</small><h3>${title}</h3>
+        <p>${scams.length ? scamNote : closing}</p></div>
+      ${missed.length ? `<ol class="review">${missed.map(item => `<li><b>${actions[item.answer]}</b>${item.from}: ${item.text}<span>${item.why}</span></li>`).join('')}</ol>` : ''}
+      <div class="two"><button class="again">סיבוב נוסף</button></div>`;
+  }
+
+  draw(false);
+}
+
+function setupSubscriptions(el, items) {
+  const update = () => {
+    const cancelled = items.filter(x => !$(x.id).checked).reduce((sum, x) => sum + x.price, 0);
+    const all = items.reduce((sum, x) => sum + x.price, 0);
+    $('sub-save').textContent = money(cancelled * 12);
+    $('sub-left').textContent = money(all - cancelled);
+  };
+  el.addEventListener('change', update);
+  update();
+}
+
+const DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+
+function setupRoutine(el, tasks) {
+  const chosen = () => tasks.filter(t => $(t.id).checked);
+  const minutes = () => chosen().reduce((sum, t) => sum + t.minutes, 0);
+
+  function update() {
+    const total = minutes();
+    $('rt').textContent = total === 1 ? 'דקה' : total + ' דקות';
+    el.querySelector('.routine-text').textContent = total
+      ? `בכל יום ${DAYS[$('rday').value]} ב-${$('rtime').value || '20:00'}: ${chosen().map(t => t.text).join(', ')}.`
+      : 'בחרו לפחות משימה אחת.';
+    el.querySelector('.routine-hint').textContent = total > 10 ? 'יותר מ-10 דקות. אפשר, אבל קשה יותר להתמיד. אולי חלק מזה יכול להיות פעם בחודש?' : '';
+    el.querySelector('.to-calendar').disabled = !total;
+  }
+
+  el.addEventListener('input', update);
+  el.querySelector('.to-calendar').onclick = () => {
+    const text = weeklyEvent({ day: +$('rday').value, time: $('rtime').value || '20:00', minutes: minutes(), tasks: chosen().map(t => t.text), now: new Date() });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([text], { type: 'text/calendar' }));
+    link.download = 'money-routine.ics';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+  };
+  update();
+}
+
+// בונה קובץ יומן (ics) עם אירוע שחוזר בכל שבוע, מהפעם הקרובה
+function weeklyEvent({ day, time, minutes, tasks, now }) {
+  const [hour, minute] = time.split(':').map(Number);
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (day - now.getDay() + 7) % 7, hour, minute);
+  if (start <= now) start.setDate(start.getDate() + 7);
+  const two = n => String(n).padStart(2, '0');
+  const stamp = d => `${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}T${two(d.getHours())}${two(d.getMinutes())}00`;
+  return [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//first-salary//HE', 'BEGIN:VEVENT',
+    `UID:first-salary-${now.getTime()}@course`,
+    `DTSTAMP:${now.toISOString().replace(/[-:]|\.\d+/g, '')}`,
+    `DTSTART:${stamp(start)}`, `DURATION:PT${minutes}M`, 'RRULE:FREQ=WEEKLY',
+    'SUMMARY:סדר בכסף', ...tasks.map((t, i) => (i ? ' \\n' : 'DESCRIPTION:') + t),
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:סדר בכסף', 'TRIGGER:PT0M', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR', '',
+  ].join('\r\n');
+}
+</script>
+  <script>
+// יום 7: השוואת ההצעה, והדף האישי.
+
+function setupOfferCompare(el) {
+  const now = calculateNet(NOA.gross, NOA.points);
+  const offer = calculateNet(OFFER.total, NOA.points, OFFER.base);
+  // כל השעות שהעבודה לוקחת בחודש, כולל הדרך
+  const hours = (extra, commute) => RATES.workHours.monthly + extra + commute * 2 * OFFER.workdays / 60;
+
+  const update = () => {
+    const extra = +$('oo').value;
+    const commute = +$('oc').value;
+    const nowHours = hours(0, OFFER.commuteNow);
+    const newHours = hours(extra, commute);
+    const nowRate = now.net / nowHours;
+    const newRate = offer.net / newHours;
+    const owed = calculateOvertime(OFFER.base, extra, 0).total - OFFER.globalOvertime;
+    $('oov').textContent = extra;
+    $('ocv').textContent = commute + ' דק\'';
+    $('orate').textContent = newRate.toFixed(1) + '\u00a0₪';
+    el.querySelector('.offer-line').textContent = `בעבודה הנוכחית: ${nowRate.toFixed(1)}\u00a0₪ לשעה.`;
+    el.querySelector('.offer-hint').textContent = owed > 0
+      ? `ב-${extra} שעות נוספות התוספת הגלובלית כבר לא מספיקה. לפי תעריף ${percent(RATES.overtime.first)}, אמור להגיע הפרש של בערך ${money(owed)}. הוא לא נכלל בחישוב.` : '';
+    const row = (label, a, b) => `<tr><td>${label}</td><td>${a}</td><td>${b}</td></tr>`;
+    el.querySelector('.offer-table').innerHTML = keepShekel(`<table><tr><th></th><th>היום</th><th>ההצעה</th></tr>
+      ${row('ברוטו', money(NOA.gross), money(OFFER.total))}
+      ${row('נטו', money(now.net), money(offer.net))}
+      ${row('לפנסיה בחודש', money(calculatePension(NOA.gross).total), money(calculatePension(OFFER.base).total))}
+      ${row('שעות, כולל דרך', Math.round(nowHours), Math.round(newHours))}
+      ${row('נטו לשעה', nowRate.toFixed(1) + ' ₪', newRate.toFixed(1) + ' ₪')}</table>`);
+  };
+  $('oo').oninput = $('oc').oninput = update;
+  update();
+}
+
+// אוסף לדף אחד את מה שהמשתמש מילא לאורך השבוע
+function setupRecap(el) {
+  const box = el.querySelector('.recap');
+  const changed = id => $(id).type === 'checkbox' ? $(id).checked !== $(id).defaultChecked
+    : $(id).tagName === 'SELECT' ? $(id).selectedIndex > 0 : $(id).value !== $(id).defaultValue;
+  const slideOf = id => slides.find(s => s.el.contains($(id)));
+  const text = id => $(id).textContent;
+
+  // ids: השדות שבודקים אם מולאו.  text: מה לכתוב בדף
+  const sections = [
+    { title: 'הפתיחה שלי לשיחת שכר', ids: ['pitch-did', 'pitch-result', 'pitch-sum'], all: true, text: () => slideOf('pitch-did').el.querySelector('.pitch').textContent },
+    { title: 'הקופות שלי', ids: ['m-food', 'm-fun', 'm-cushion', 'm-savings'], text: () => NOA_MONTH.pockets.map(p => `${p.name}: ${text('m-' + p.id + 'v')}`).join(' · ') + '. החלוקה היא מהתרגול של נועה.' },
+    { title: 'קרן החירום שלי', ids: ['ce', 'cm', 'cs'], text: () => `יעד של ${text('cg0')}. בחיסכון של ${text('csv')} בחודש, היא תהיה מלאה בעוד ${text('ct')}.` },
+    { title: 'דמי הניהול שלי', ids: ['fd', 'fb'], text: () => `${$('fd').value}% מההפקדה, ${$('fb').value}% מהצבירה בשנה.` },
+    { title: 'השגרה שלי', ids: ['rday', 'rtime', 'r0', 'r1', 'r2', 'r3', 'r4', 'r5'], text: () => slideOf('rday').el.querySelector('.routine-text').textContent },
+    { title: 'התוכנית שלי ל-90 יום', ids: ['plan-1', 'plan-2', 'plan-3'], all: true, text: () => slideOf('plan-1').el.querySelector('.pitch').textContent },
+  ];
+
+  function draw() {
+    box.innerHTML = '';
+    const add = (parent, tag, content, className = '') => {
+      const node = document.createElement(tag);
+      node.textContent = content;   // טקסט של המשתמש, לכן לא innerHTML
+      node.className = className;
+      parent.append(node);
+      return node;
+    };
+    sections.forEach(s => {
+      const filled = s.all ? s.ids.every(id => $(id).value.trim()) : s.ids.some(changed);
+      const part = add(box, 'section', '', filled ? '' : 'missing');
+      add(part, 'h3', s.title);
+      if (filled) add(part, 'p', s.text());
+      else add(part, 'button', 'עוד לא מולא. לעבור למסך').onclick = () => go(slides.indexOf(slideOf(s.ids[0])), 'instant');
+    });
+
+    const lists = slides.filter(s => s.data?.type === 'checklist').flatMap(s => s.data.items);
+    const open = lists.filter(x => !$(x.id).checked);
+    const part = add(box, 'section', '');
+    add(part, 'h3', `משימות: ${lists.length - open.length} מתוך ${lists.length}`);
+    if (open.length) {
+      add(part, 'p', 'נשאר לעשות:');
+      const ul = add(part, 'ul', '');
+      open.forEach(x => add(ul, 'li', x.text));
+    } else add(part, 'p', 'הכול בוצע.');
+  }
+
+  addEventListener('input', draw);
+  addEventListener('change', draw);
+  el.querySelector('.print').onclick = () => print();
+  return draw;
+}
+</script>
+  <script>
+// קריינות בקול של המכשיר. אם אין קול בעברית, מוצגות כתוביות בלבד.
+const narration = {
+  synth: window.speechSynthesis,
+  playing: false,
+  slide: 0,   // המסך שמוקרא עכשיו
+  run: 0,     // מספר ההפעלה. גדל בכל עצירה, וכך פעולות ישנות יודעות להתבטל
+
+  start(n) {
+    this.stop();
+    this.playing = true;
+    $('play').textContent = '❚❚ עצירה';
+    this.say(n, 0);
+  },
+
+  stop() {
+    this.playing = false;
+    this.run++;
+    this.synth?.cancel();
+    $('play').textContent = '▶ קריינות';
+  },
+
+  // נקרא בכל מעבר מסך: אם עברו למסך אחר מזה שמוקרא, עוצרים
+  slideChanged(n) {
+    if (this.playing && n !== this.slide) this.stop();
+  },
+
+  // מקריא משפט מספר k במסך n, ואז ממשיך למשפט הבא
+  say(n, k) {
+    const run = this.run;
+    this.slide = n;
+    const text = slides[n].say[k];
+
+    if (!text) {
+      if (!slides[n].autoNext || n === slides.length - 1) return this.stop();
+      this.slide = n + 1;
+      go(n + 1);
+      setTimeout(() => { if (run === this.run) this.say(n + 1, 0); }, 700);
+      return;
+    }
+
+    $('cap').textContent = text;
+    const voice = this.synth?.getVoices().find(v => /^(he|iw)/i.test(v.lang));
+    let done = false;
+    const next = () => {
+      if (done || run !== this.run) return;
+      done = true;
+      clearTimeout(timer);
+      this.say(n, k + 1);
+    };
+    // בלי קול: זמן קריאה לפי אורך הטקסט. עם קול: גיבוי למקרה שההקראה נתקעה
+    const timer = setTimeout(next, voice ? 15000 : 1500 + text.length * 75);
+
+    if (voice) {
+      const speech = new SpeechSynthesisUtterance(text);
+      speech.voice = voice;
+      speech.lang = voice.lang;
+      speech.onend = next;
+      this.synth.speak(speech);
+    } else if (n === 0 && k === 0) {
+      $('cap').textContent = text + ' (אין במכשיר קול בעברית, מוצגות כתוביות)';
+    }
+  },
+};
+narration.synth?.getVoices();  // גורם לדפדפן לטעון את רשימת הקולות מראש
+</script>
+  <script>
+// מפעיל את הקורס: ניווט, תגובות ללחיצות, ושמירת התקדמות.
+renderCourse();
+let current = 0;
+
+// ----- פרקים -----
+// בכל רגע מוצגים בדף רק המסכים של פרק אחד. כך כל פרק עומד בפני עצמו.
+
+// נשמר בדפדפן. last: המסך האחרון בכל פרק.  finished: הפרקים שהגיעו לסופם
+const progress = { last: {}, finished: [] };
+
+const find = key => slides.findIndex(s => s.el.dataset.key === key);
+const screensOf = chapter => slides.filter(s => s.chapter === chapter);
+const MAP = find('map');
+
+function showChapter(chapter) {
+  slides.forEach(s => s.el.hidden = s.chapter !== chapter);
+}
+
+// המסך שממנו ממשיכים בפרק שהתחילו ולא סיימו. מחזיר undefined אם אין כזה
+function resumeKey(chapter) {
+  const key = progress.last[chapter];
+  return find(key) < 0 || progress.finished.includes(chapter) ? undefined : key;
+}
+
+function drawMap() {
+  document.querySelectorAll('.day').forEach(button => {
+    const chapter = +button.dataset.day;
+    const done = progress.finished.includes(chapter);
+    const screens = screensOf(chapter);
+    const place = screens.findIndex(s => s.el.dataset.key === resumeKey(chapter)) + 1;
+    button.classList.toggle('done', done);
+    button.querySelector('.status').textContent = done ? 'הושלם'
+      : place ? `באמצע: מסך ${place} מתוך ${screens.length}` : `${screens.length} מסכים`;
+  });
+}
+
+// סופר את המשימות שסומנו בפרק, לדף הסיום שלו
+function drawTasks(slide) {
+  const items = screensOf(slide.chapter).filter(s => s.data?.type === 'checklist').flatMap(s => s.data.items);
+  slide.el.querySelector('.tasks-done').textContent =
+    `סימנתם ${items.filter(x => $(x.id).checked).length} מתוך ${items.length} משימות. אפשר לחזור ולסמן בכל זמן.`;
+}
+
+// ----- ניווט -----
+
+// לאן מובילים שני הכפתורים למטה, ומה כתוב עליהם. to: מספר מסך, או null לכפתור כבוי
+function navTargets(n) {
+  const { chapter } = slides[n];
+  const screens = screensOf(chapter);
+  const place = screens.indexOf(slides[n]);
+  const step = { prev: { to: n - 1, label: 'הקודם' }, next: { to: n + 1, label: 'הבא' } };
+
+  if (n === 0) return { prev: { to: null, label: 'הקודם' }, next: { to: MAP, label: 'לרשימת הפרקים' } };
+  if (n === MAP) {
+    const open = COURSE.findIndex((_, i) => !progress.finished.includes(i + 1)) + 1;
+    step.next = open ? { to: find(open + '-1'), label: `לפרק ${open}` } : { to: null, label: 'סיימתם את כל הפרקים' };
+    return step;
+  }
+  if (place === 0) {
+    const key = resumeKey(chapter);
+    step.prev = { to: MAP, label: 'לכל הפרקים' };
+    step.next = key ? { to: find(key), label: 'להמשיך מאיפה שעצרתם' } : { to: n + 1, label: 'להתחיל את הפרק' };
+  }
+  if (place === screens.length - 1) {
+    step.next = chapter < COURSE.length ? { to: n + 1, label: `לפרק ${chapter + 1}` } : { to: MAP, label: 'לכל הפרקים' };
+  }
+  return step;
+}
+
+// מעדכן את פס ההתקדמות, הכפתורים והשמירה לפי המסך שמוצג
+function mark(n) {
+  current = n;
+  const slide = slides[n];
+  const { chapter } = slide;
+  const screens = screensOf(chapter);
+  const place = screens.indexOf(slide) + 1;
+
+  if (chapter && place > 1) progress.last[chapter] = slide.el.dataset.key;
+  if (chapter && place === screens.length && !progress.finished.includes(chapter)) progress.finished.push(chapter);
+
+  $('bar').hidden = !chapter;
+  $('place').textContent = `פרק ${chapter} · מסך ${place} מתוך ${screens.length}`;
+  $('prog').style.width = place / screens.length * 100 + '%';
+  if (n === MAP) drawMap();
+  if (slide.el.querySelector('.tasks-done')) drawTasks(slide);
+  Object.entries(navTargets(n)).forEach(([id, { to, label }]) => {
+    $(id).textContent = label;
+    $(id).disabled = to === null;
+  });
+  narration.slideChanged(n);
+  save();
+}
+
+function go(n, behavior = 'smooth') {
+  n = Math.max(0, Math.min(slides.length - 1, n));
+  const { el, chapter } = slides[n];
+  if (el.hidden) {   // עוברים לפרק אחר
+    showChapter(chapter);
+    behavior = 'instant';
+    setAddress(chapter);
+  }
+  if (Math.abs(n - current) > 1) behavior = 'instant';   // בלי לגלוש דרך כל המסכים שבדרך
+  el.scrollIntoView({ behavior, inline: 'start', block: 'nearest' });
+  mark(n);
+}
+
+// לכל פרק כתובת משלו, כמו index.html#chapter-2. כך גם כפתור "אחורה" בדפדפן עובד
+function setAddress(chapter) {
+  const address = chapter ? '#chapter-' + chapter : '#chapters';
+  if (location.hash !== address) location.hash = address;
+}
+function chapterInAddress() {
+  const chapter = +location.hash.match(/^#chapter-(\d+)$/)?.[1];
+  return chapter >= 1 && chapter <= COURSE.length ? chapter : 0;
+}
+addEventListener('hashchange', () => {
+  const chapter = chapterInAddress();
+  if (chapter === slides[current].chapter) return;
+  narration.stop();
+  go(chapter ? find(chapter + '-1') : MAP);
+});
+
+function move(n) {
+  narration.stop();
+  go(n);
+}
+$('next').onclick = () => move(navTargets(current).next.to);
+$('prev').onclick = () => move(navTargets(current).prev.to);
+$('home').onclick = () => move(MAP);
+$('play').onclick = () => narration.playing ? narration.stop() : narration.start(current);
+
+addEventListener('keydown', e => {
+  if (e.target.matches?.('input:not([type=checkbox]), select')) return;  // שם לחצים יש תפקיד אחר
+  if (e.key === 'ArrowLeft') $('next').click();
+  if (e.key === 'ArrowRight') $('prev').click();
+});
+
+document.querySelectorAll('.day').forEach(button => button.onclick = () => move(find(button.dataset.day + '-1')));
+document.querySelectorAll('.jump').forEach(button => button.onclick = () => move(find(button.dataset.go)));
+
+// ----- שאלות, שורות נפתחות ומשחק -----
+
+document.querySelectorAll('.row').forEach(row => row.onclick = () =>
+  row.setAttribute('aria-expanded', row.getAttribute('aria-expanded') !== 'true'));
+
+function setupQuiz(el, quiz) {
+  const buttons = [...el.querySelectorAll('.ans')];
+  buttons.forEach(button => button.onclick = () => {
+    const right = +button.dataset.answer === quiz.correct;
+    buttons.forEach(b => b.classList.remove('good', 'bad'));
+    button.classList.add(right ? 'good' : 'bad');
+    el.querySelector('.fb').textContent = right ? 'נכון! ' + quiz.why : 'לא בדיוק. נסו שוב.';
+  });
+}
+
+function setupSorting(el, game) {
+  let step = 0;
+  const feedback = el.querySelector('.fb');
+  el.querySelectorAll('.two button').forEach((button, i) => button.onclick = () => {
+    if (step >= game.items.length) return;
+    if (i !== game.items[step].correct) { feedback.textContent = game.hint; return; }
+    feedback.textContent = 'נכון!';
+    step++;
+    $('item').textContent = step < game.items.length ? game.items[step].text : 'סיימתם!';
+  });
+}
+
+// textContent ולא innerHTML: מה שהמשתמש כותב מוצג כטקסט ולא רץ כקוד
+function setupPitch(el, pitch) {
+  const update = () => {
+    el.querySelector('.pitch').textContent = pitch.template.replace(/\{(\d)\}/g, (_, i) =>
+      $(pitch.fields[i].id).value.trim() || pitch.fields[i].example);
+  };
+  el.oninput = update;
+  update();
+}
+
+let drawRecap;   // הדף האישי מצויר בסוף, אחרי ששאר המסכים מוכנים
+
+function setupSlides() {
+  slides.forEach(({ el, data }) => {
+    if (data?.type === 'quiz') setupQuiz(el, data);
+    if (data?.type === 'sorting') setupSorting(el, data);
+    if (data?.type === 'pitch') setupPitch(el, data);
+    if (data?.type === 'simulation') setupSimulation(el, data.talk);
+    if (data?.type === 'month') setupMonth(el, data.month, data.net);
+    if (data?.type === 'cushionCalculator') setupCushion(el);
+    if (data?.type === 'growth') setupGrowth(el);
+    if (data?.type === 'mail') setupMail(el, data.mail);
+    if (data?.type === 'subscriptions') setupSubscriptions(el, data.items);
+    if (data?.type === 'routine') setupRoutine(el, data.tasks);
+    if (data?.type === 'offerCompare') setupOfferCompare(el);
+    if (data?.type === 'recap') drawRecap = setupRecap(el);
+  });
+}
+
+// ----- מחשבונים: קוראים את הסליידר, מחשבים, כותבים למסך -----
+
+function updatePension() {
+  const gross = +$('gr').value;
+  const p = calculatePension(gross);
+  $('grv').textContent = money(gross);
+  [p.employee, p.employer, p.severance, p.total].forEach((x, i) => $('p' + i).textContent = money(x));
+}
+function updateNet() {
+  const r = calculateNet(+$('cg').value, +$('sx').value);
+  $('cgv').textContent = money(r.gross);
+  [r.pension, r.tax, r.insurance, r.net].forEach((x, i) => $('x' + i).textContent = money(x));
+  $('net-donut').innerHTML = donutChart(r);
+}
+function updateOvertime() {
+  const [gross, first, next] = ['og', 'oh1', 'oh2'].map(id => +$(id).value);
+  const r = calculateOvertime(gross, first, next);
+  $('ot').textContent = money(r.total);
+  $('ogv').textContent = money(gross);
+  $('oh1v').textContent = first;
+  $('oh2v').textContent = next;
+  $('ot0').textContent = r.hourly.toFixed(2) + ' ₪';
+  $('ot1').textContent = money(r.firstPay);
+  $('ot2').textContent = money(r.nextPay);
+}
+function updateYearly() {
+  const values = ['y0', 'y1', 'y2'].map(id => +$(id).value);
+  const total = values.reduce((a, b) => a + b, 0);
+  values.forEach((x, i) => $('y' + i + 'v').textContent = money(x));
+  $('ym').textContent = money(total / 12);
+  $('yt').textContent = money(total);
+}
+function updateBudget() {
+  const net = +$('net').value;
+  const b = calculateBudget(net);
+  $('out').textContent = money(net);
+  [b.needs, b.wants, b.savings].forEach((x, i) => $('v' + i).textContent = money(x));
+}
+$('gr').oninput = updatePension;
+$('cg').oninput = $('sx').onchange = updateNet;
+$('net').oninput = updateBudget;
+$('og').oninput = $('oh1').oninput = $('oh2').oninput = updateOvertime;
+$('y0').oninput = $('y1').oninput = $('y2').oninput = updateYearly;
+
+// ----- שמירת התקדמות בדפדפן הזה (localStorage) -----
+// נשמרים: המסך הנוכחי, ההתקדמות בכל פרק, המשימות שסומנו, המחשבונים והשדות שמילאו.
+// תשובות לשאלות ובחירות בתרגולים לא נשמרות.
+
+const SAVE_KEY = 'first-salary';
+const SAVED_INPUTS = ['gr', 'cg', 'sx', 'net', 'og', 'oh1', 'oh2', 'pitch-did', 'pitch-result', 'pitch-sum',
+  'y0', 'y1', 'y2', 'm-food', 'm-fun', 'm-cushion', 'm-savings',
+  'ce', 'cm', 'cs', 'fd', 'fb', 'fy', 'fm', 'fr', 'rday', 'rtime',
+  'plan-1', 'plan-2', 'plan-3', 'oo', 'oc'];
+let ready = false;  // לא שומרים לפני שסיימנו לשחזר
+
+function save() {
+  if (!ready) return;
+  const state = {
+    slide: slides[current].el.dataset.key,
+    ...progress,
+    done: [...document.querySelectorAll('.chk input:checked')].map(x => x.id),
+    off: [...document.querySelectorAll('.chk input:not(:checked)')].map(x => x.id),
+    inputs: Object.fromEntries(SAVED_INPUTS.map(id => [id, $(id).value])),
+  };
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch { /* הדפדפן חוסם שמירה */ }
+}
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; } catch { return {}; }
+}
+
+const saved = load();
+(saved.done || []).forEach(id => { if ($(id)) $(id).checked = true; });
+(saved.off || []).forEach(id => { if ($(id)) $(id).checked = false; });
+Object.entries(saved.inputs || {}).forEach(([id, value]) => { if ($(id)) $(id).value = value; });
+Object.assign(progress.last, saved.last);
+progress.finished.push(...(saved.finished || []));
+setupSlides();
+updatePension();
+updateNet();
+updateOvertime();
+updateYearly();
+updateBudget();
+drawRecap();
+
+// ממשיכים מהמסך האחרון. אם נכנסו מקישור לפרק אחר, פותחים את דף הכניסה שלו
+let first = Math.max(0, find(saved.slide));
+const linked = chapterInAddress();
+if (linked && slides[first].chapter !== linked) first = find(linked + '-1');
+showChapter(slides[first].chapter);
+if (slides[first].chapter) setAddress(slides[first].chapter);
+go(first, 'instant');
+ready = true;
+addEventListener('change', save);
+
+// מזהה מעבר מסך בהחלקה
+const observer = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) mark(slides.findIndex(s => s.el === e.target));
+}), { root: $('deck'), threshold: 0.6 });
+slides.forEach(s => observer.observe(s.el));
+</script>
+</body>
+</html>
